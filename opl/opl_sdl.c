@@ -179,23 +179,42 @@ static void FillBuffer(uint8_t *buffer, unsigned int nsamples)
 
 #ifdef USE_DBOPL
     {
-        // DBOPL outputs 32-bit samples, we need to convert to 16-bit stereo
         Bit16s *out_buf = (Bit16s *) mix_buffer;
         Bit32s *temp_buf = (Bit32s *)(mix_buffer + mixing_freq * 4);
         unsigned int i;
 
-        memset(temp_buf, 0, nsamples * 4);  // 4 bytes per mono sample (32-bit)
-        Chip__GenerateBlock2(&opl_chip, nsamples, temp_buf);
-
-        // Convert 32-bit mono to 16-bit stereo
-        for (i = 0; i < nsamples; i++)
+        if (opl_opl3mode)
         {
-            Bit32s sample = temp_buf[i];
-            // Clip to 16-bit range
-            if (sample > 32767) sample = 32767;
-            else if (sample < -32768) sample = -32768;
-            out_buf[i * 2] = (Bit16s)sample;      // Left
-            out_buf[i * 2 + 1] = (Bit16s)sample;  // Right (mono duplication)
+            // OPL3 mode: outputs 32-bit stereo samples
+            memset(temp_buf, 0, nsamples * 8);  // 8 bytes per stereo sample (32-bit L+R)
+            Chip__GenerateBlock3(&opl_chip, nsamples, temp_buf);
+
+            // Convert 32-bit stereo to 16-bit stereo
+            for (i = 0; i < nsamples * 2; i++)
+            {
+                Bit32s sample = temp_buf[i];
+                // Clip to 16-bit range
+                if (sample > 32767) sample = 32767;
+                else if (sample < -32768) sample = -32768;
+                out_buf[i] = (Bit16s)sample;
+            }
+        }
+        else
+        {
+            // OPL2 mode: outputs 32-bit mono samples
+            memset(temp_buf, 0, nsamples * 4);  // 4 bytes per mono sample (32-bit)
+            Chip__GenerateBlock2(&opl_chip, nsamples, temp_buf);
+
+            // Convert 32-bit mono to 16-bit stereo (duplicate to both channels)
+            for (i = 0; i < nsamples; i++)
+            {
+                Bit32s sample = temp_buf[i];
+                // Clip to 16-bit range
+                if (sample > 32767) sample = 32767;
+                else if (sample < -32768) sample = -32768;
+                out_buf[i * 2] = (Bit16s)sample;      // Left
+                out_buf[i * 2 + 1] = (Bit16s)sample;  // Right
+            }
         }
     }
 #else
