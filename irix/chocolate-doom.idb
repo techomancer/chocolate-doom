@@ -1,0 +1,9 @@
+f 0755 root sys /usr/games/chocolate-doom/chocolate-doom usr/games/chocolate-doom/chocolate-doom chocolate_doom.sw.base tag(0x444F4F4D)
+f 0755 root sys /usr/games/chocolate-doom/chocolate-setup usr/games/chocolate-doom/chocolate-setup chocolate_doom.sw.base tag(0x444F4F4D) exitop("iconbookedit -add \"Category:File Name:/usr/games/chocolate-doom/chocolate-doom\" -syspage Games") removeop("iconbookedit -remove \"Category:File Name:/usr/games/chocolate-doom/chocolate-doom\" -syspage Games")
+f 0644 root sys /usr/lib/filetype/local/chocolate-doom.ftr usr/lib/filetype/local/chocolate-doom.ftr chocolate_doom.sw.base exitop("cd /usr/lib/filetype && make") removeop("cd /usr/lib/filetype && make")
+f 0644 root sys /usr/lib/filetype/local/iconlib/chocolate-doom.fti usr/lib/filetype/local/iconlib/chocolate-doom.fti chocolate_doom.sw.base
+f 0644 root sys /usr/games/chocolate-doom/doom1.wad usr/games/chocolate-doom/doom1.wad chocolate_doom.data.base
+f 0644 root sys /usr/games/chocolate-doom/doom.wad usr/games/chocolate-doom/doom.wad chocolate_doom.data.base
+f 0644 root sys /usr/games/chocolate-doom/doom2.wad usr/games/chocolate-doom/doom2.wad chocolate_doom.data.base
+f 0644 root sys /usr/games/chocolate-doom/tnt.wad usr/games/chocolate-doom/tnt.wad chocolate_doom.data.base
+f 0644 root sys /usr/games/chocolate-doom/plutonia.wad usr/games/chocolate-doom/plutonia.wad chocolate_doom.data.base
