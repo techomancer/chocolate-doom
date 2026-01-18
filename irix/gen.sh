@@ -9,6 +9,13 @@ SRC_TXT="../textscreen"
 SRC_PCSOUND="../pcsound"
 SRC_SETUP="../src/setup"
 SRC_OPL="../opl"
+SRC_HERETIC="../src/heretic"
+SRC_HEXEN="../src/hexen"
+
+# Create output directories
+mkdir -p doom
+mkdir -p heretic
+mkdir -p hexen
 
 # Gather source files
 # Get all source files from src/
@@ -25,6 +32,7 @@ SETUP_ONLY_LIST="z_native.c"
 COMMON_SRCS=""
 GAME_ONLY_SRCS=""
 SETUP_ONLY_SRCS=""
+DEH_SRCS=""
 
 # Categorize files
 for src in $ALL_SRC_FILES; do
@@ -39,17 +47,52 @@ for src in $ALL_SRC_FILES; do
     # Check if it's in the Setup Only list
     elif echo "$SETUP_ONLY_LIST" | grep -q "\b$src\b"; then
         SETUP_ONLY_SRCS="$SETUP_ONLY_SRCS $src"
+    # Check if it's a Dehacked file
+    elif echo "$src" | grep -q "^deh_"; then
+        DEH_SRCS="$DEH_SRCS $src"
     # Otherwise, it's Game Only
     else
         GAME_ONLY_SRCS="$GAME_ONLY_SRCS $src"
     fi
 done
 
-DOOM_SRCS=$(cd "$SRC_DOOM" && ls *.c 2>/dev/null)
+DOOM_SRCS_ALL=$(cd "$SRC_DOOM" && ls *.c 2>/dev/null)
+DOOM_SRCS=""
+DOOM_DEH_SRCS=""
+for src in $DOOM_SRCS_ALL; do
+    if echo "$src" | grep -q "^deh_"; then
+        DOOM_DEH_SRCS="$DOOM_DEH_SRCS $src"
+    else
+        DOOM_SRCS="$DOOM_SRCS $src"
+    fi
+done
+
 TXT_SRCS=$(cd "$SRC_TXT" && ls *.c 2>/dev/null)
 PCSOUND_SRCS=$(cd "$SRC_PCSOUND" && ls *.c 2>/dev/null)
 SETUP_SRCS=$(cd "$SRC_SETUP" && ls *.c 2>/dev/null)
 OPL_SRCS=$(cd "$SRC_OPL" && ls *.c 2>/dev/null)
+
+HERETIC_SRCS_ALL=$(cd "$SRC_HERETIC" && ls *.c 2>/dev/null)
+HERETIC_SRCS=""
+HERETIC_DEH_SRCS=""
+for src in $HERETIC_SRCS_ALL; do
+    if echo "$src" | grep -q "^deh_"; then
+        HERETIC_DEH_SRCS="$HERETIC_DEH_SRCS $src"
+    else
+        HERETIC_SRCS="$HERETIC_SRCS $src"
+    fi
+done
+
+HEXEN_SRCS_ALL=$(cd "$SRC_HEXEN" && ls *.c 2>/dev/null)
+HEXEN_SRCS=""
+HEXEN_DEH_SRCS=""
+for src in $HEXEN_SRCS_ALL; do
+    if echo "$src" | grep -q "^deh_"; then
+        HEXEN_DEH_SRCS="$HEXEN_DEH_SRCS $src"
+    else
+        HEXEN_SRCS="$HEXEN_SRCS $src"
+    fi
+done
 
 # Ensure setup.c is included if it exists (it might be missing from ls if it wasn't picked up)
 if [ -f "$SRC_SETUP/setup.c" ] && ! echo "$SETUP_SRCS" | grep -q "setup.c"; then
@@ -61,45 +104,64 @@ echo "" >> "$OBJS_MK"
 
 write_list() {
     list_name=$1
-    shift
-    echo "$list_name = \\" >> "$OBJS_MK"
+    prefix=$2
+    shift 2
+    echo -n "$list_name =" >> "$OBJS_MK"
     for src in $@; do
-        echo "	${src%.c}.o \\" >> "$OBJS_MK"
+        echo " \\" >> "$OBJS_MK"
+        echo -n "	$prefix${src%.c}.o" >> "$OBJS_MK"
     done
+    echo "" >> "$OBJS_MK"
     echo "" >> "$OBJS_MK"
 }
 
-write_list COMMON_OBJS $COMMON_SRCS
-write_list GAME_ONLY_OBJS $GAME_ONLY_SRCS
+write_list COMMON_OBJS "" $COMMON_SRCS
+write_list GAME_ONLY_OBJS "" $GAME_ONLY_SRCS
+write_list DEH_OBJS "" $DEH_SRCS
 echo "COMMON_OBJS += compat.o" >> "$OBJS_MK"
-write_list SETUP_ONLY_OBJS $SETUP_ONLY_SRCS
-write_list DOOM_OBJS $DOOM_SRCS
-write_list TXT_OBJS $TXT_SRCS
-write_list PCSOUND_OBJS $PCSOUND_SRCS
-write_list SETUP_OBJS $SETUP_SRCS
-write_list OPL_OBJS $OPL_SRCS
+write_list SETUP_ONLY_OBJS "" $SETUP_ONLY_SRCS
+write_list DOOM_OBJS "doom/" $DOOM_SRCS
+write_list DOOM_DEH_OBJS "doom/" $DOOM_DEH_SRCS
+echo "DOOM_OBJS += \$(DOOM_DEH_OBJS)" >> "$OBJS_MK"
+echo "DOOM_OBJS += \$(DEH_OBJS)" >> "$OBJS_MK"
+write_list TXT_OBJS "" $TXT_SRCS
+write_list PCSOUND_OBJS "" $PCSOUND_SRCS
+write_list SETUP_OBJS "" $SETUP_SRCS
+write_list OPL_OBJS "" $OPL_SRCS
+write_list HERETIC_OBJS "heretic/" $HERETIC_SRCS
+write_list HERETIC_DEH_OBJS "heretic/" $HERETIC_DEH_SRCS
+echo "HERETIC_OBJS += \$(HERETIC_DEH_OBJS)" >> "$OBJS_MK"
+echo "HERETIC_OBJS += \$(DEH_OBJS)" >> "$OBJS_MK"
+write_list HEXEN_OBJS "hexen/" $HEXEN_SRCS
 
 # Helper to generate rules
 gen_rules() {
     srcs=$1
     dir=$2
+    prefix=$3
+    inc=$4
     for src in $srcs; do
-        obj="${src%.c}.o"
+        obj="$prefix${src%.c}.o"
         path="$dir/$src"
         echo "$obj: $path" >> "$OBJS_MK"
-        echo "	\$(CC) \$(CFLAGS) \$(CPPFLAGS) -c $path -o $obj" >> "$OBJS_MK"
+        echo "	\$(CC) \$(CFLAGS) $inc \$(CPPFLAGS) -c $path -o $obj" >> "$OBJS_MK"
         echo "" >> "$OBJS_MK"
     done
 }
 
-gen_rules "$COMMON_SRCS" "$SRC_COMMON"
-gen_rules "$GAME_ONLY_SRCS" "$SRC_COMMON"
-gen_rules "$SETUP_ONLY_SRCS" "$SRC_COMMON"
-gen_rules "$DOOM_SRCS" "$SRC_DOOM"
-gen_rules "$TXT_SRCS" "$SRC_TXT"
-gen_rules "$PCSOUND_SRCS" "$SRC_PCSOUND"
-gen_rules "$SETUP_SRCS" "$SRC_SETUP"
-gen_rules "$OPL_SRCS" "$SRC_OPL"
+gen_rules "$COMMON_SRCS" "$SRC_COMMON" "" ""
+gen_rules "$GAME_ONLY_SRCS" "$SRC_COMMON" "" ""
+gen_rules "$SETUP_ONLY_SRCS" "$SRC_COMMON" "" ""
+gen_rules "$DEH_SRCS" "$SRC_COMMON" "" ""
+gen_rules "$DOOM_SRCS" "$SRC_DOOM" "doom/" "-I$SRC_DOOM"
+gen_rules "$DOOM_DEH_SRCS" "$SRC_DOOM" "doom/" "-I$SRC_DOOM"
+gen_rules "$TXT_SRCS" "$SRC_TXT" "" ""
+gen_rules "$PCSOUND_SRCS" "$SRC_PCSOUND" "" ""
+gen_rules "$SETUP_SRCS" "$SRC_SETUP" "" ""
+gen_rules "$OPL_SRCS" "$SRC_OPL" "" ""
+gen_rules "$HERETIC_SRCS" "$SRC_HERETIC" "heretic/" "-I$SRC_HERETIC"
+gen_rules "$HERETIC_DEH_SRCS" "$SRC_HERETIC" "heretic/" "-I$SRC_HERETIC"
+gen_rules "$HEXEN_SRCS" "$SRC_HEXEN" "hexen/" "-I$SRC_HEXEN"
 
 echo "compat.o: compat.c" >> "$OBJS_MK"
 echo "	\$(CC) \$(CFLAGS) \$(CPPFLAGS) -c compat.c -o compat.o" >> "$OBJS_MK"

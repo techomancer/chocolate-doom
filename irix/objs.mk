@@ -16,14 +16,10 @@ COMMON_OBJS = \
 	net_petname.o \
 	net_query.o \
 	net_sdl.o \
-	net_structrw.o \
+	net_structrw.o
 
 GAME_ONLY_OBJS = \
 	aes_prng.o \
-	deh_io.o \
-	deh_main.o \
-	deh_mapping.o \
-	deh_text.o \
 	d_event.o \
 	d_loop.o \
 	gusconf.o \
@@ -68,73 +64,83 @@ GAME_ONLY_OBJS = \
 	w_main.o \
 	w_merge.o \
 	w_wad.o \
-	z_zone.o \
+	z_zone.o
+
+DEH_OBJS = \
+	deh_io.o \
+	deh_main.o \
+	deh_mapping.o \
+	deh_text.o
 
 COMMON_OBJS += compat.o
 SETUP_ONLY_OBJS = \
-	z_native.o \
+	z_native.o
 
 DOOM_OBJS = \
-	am_map.o \
-	deh_ammo.o \
-	deh_bexstr.o \
-	deh_cheat.o \
-	deh_doom.o \
-	deh_frame.o \
-	deh_misc.o \
-	deh_ptr.o \
-	deh_sound.o \
-	deh_thing.o \
-	deh_weapon.o \
-	d_items.o \
-	d_main.o \
-	d_net.o \
-	doomdef.o \
-	doom_icon.o \
-	doomstat.o \
-	dstrings.o \
-	f_finale.o \
-	f_wipe.o \
-	g_game.o \
-	hu_lib.o \
-	hu_stuff.o \
-	info.o \
-	m_menu.o \
-	m_random.o \
-	p_ceilng.o \
-	p_doors.o \
-	p_enemy.o \
-	p_floor.o \
-	p_inter.o \
-	p_lights.o \
-	p_map.o \
-	p_maputl.o \
-	p_mobj.o \
-	p_plats.o \
-	p_pspr.o \
-	p_saveg.o \
-	p_setup.o \
-	p_sight.o \
-	p_spec.o \
-	p_switch.o \
-	p_telept.o \
-	p_tick.o \
-	p_user.o \
-	r_bsp.o \
-	r_data.o \
-	r_draw.o \
-	r_main.o \
-	r_plane.o \
-	r_segs.o \
-	r_sky.o \
-	r_things.o \
-	sounds.o \
-	s_sound.o \
-	statdump.o \
-	st_lib.o \
-	st_stuff.o \
-	wi_stuff.o \
+	doom/am_map.o \
+	doom/d_items.o \
+	doom/d_main.o \
+	doom/d_net.o \
+	doom/doomdef.o \
+	doom/doom_icon.o \
+	doom/doomstat.o \
+	doom/dstrings.o \
+	doom/f_finale.o \
+	doom/f_wipe.o \
+	doom/g_game.o \
+	doom/hu_lib.o \
+	doom/hu_stuff.o \
+	doom/info.o \
+	doom/m_menu.o \
+	doom/m_random.o \
+	doom/p_ceilng.o \
+	doom/p_doors.o \
+	doom/p_enemy.o \
+	doom/p_floor.o \
+	doom/p_inter.o \
+	doom/p_lights.o \
+	doom/p_map.o \
+	doom/p_maputl.o \
+	doom/p_mobj.o \
+	doom/p_plats.o \
+	doom/p_pspr.o \
+	doom/p_saveg.o \
+	doom/p_setup.o \
+	doom/p_sight.o \
+	doom/p_spec.o \
+	doom/p_switch.o \
+	doom/p_telept.o \
+	doom/p_tick.o \
+	doom/p_user.o \
+	doom/r_bsp.o \
+	doom/r_data.o \
+	doom/r_draw.o \
+	doom/r_main.o \
+	doom/r_plane.o \
+	doom/r_segs.o \
+	doom/r_sky.o \
+	doom/r_things.o \
+	doom/sounds.o \
+	doom/s_sound.o \
+	doom/statdump.o \
+	doom/st_lib.o \
+	doom/st_stuff.o \
+	doom/wi_stuff.o
 
+DOOM_DEH_OBJS = \
+	doom/deh_ammo.o \
+	doom/deh_bexstr.o \
+	doom/deh_cheat.o \
+	doom/deh_doom.o \
+	doom/deh_frame.o \
+	doom/deh_misc.o \
+	doom/deh_ptr.o \
+	doom/deh_sound.o \
+	doom/deh_thing.o \
+	doom/deh_weapon.o
+
+DOOM_OBJS += $(DOOM_DEH_OBJS)
+DOOM_OBJS += $(DEH_OBJS)
 TXT_OBJS = \
 	txt_button.o \
 	txt_checkbox.o \
@@ -156,14 +162,14 @@ TXT_OBJS = \
 	txt_utf8.o \
 	txt_widget.o \
 	txt_window_action.o \
-	txt_window.o \
+	txt_window.o
 
 PCSOUND_OBJS = \
 	pcsound_bsd.o \
 	pcsound.o \
 	pcsound_linux.o \
 	pcsound_sdl.o \
-	pcsound_win32.o \
+	pcsound_win32.o
 
 SETUP_OBJS = \
 	compatibility.o \
@@ -180,7 +186,7 @@ SETUP_OBJS = \
 	txt_joyaxis.o \
 	txt_joybinput.o \
 	txt_keyinput.o \
-	txt_mouseinput.o \
+	txt_mouseinput.o
 
 OPL_OBJS = \
 	dbopl.o \
@@ -192,538 +198,926 @@ OPL_OBJS = \
 	opl_queue.o \
 	opl_sdl.o \
 	opl_timer.o \
-	opl_win32.o \
+	opl_win32.o
+
+HERETIC_OBJS = \
+	heretic/am_map.o \
+	heretic/ct_chat.o \
+	heretic/d_main.o \
+	heretic/d_net.o \
+	heretic/f_finale.o \
+	heretic/g_game.o \
+	heretic/heretic_icon.o \
+	heretic/info.o \
+	heretic/in_lude.o \
+	heretic/mn_menu.o \
+	heretic/m_random.o \
+	heretic/p_ceilng.o \
+	heretic/p_doors.o \
+	heretic/p_enemy.o \
+	heretic/p_floor.o \
+	heretic/p_inter.o \
+	heretic/p_lights.o \
+	heretic/p_map.o \
+	heretic/p_maputl.o \
+	heretic/p_mobj.o \
+	heretic/p_plats.o \
+	heretic/p_pspr.o \
+	heretic/p_saveg.o \
+	heretic/p_setup.o \
+	heretic/p_sight.o \
+	heretic/p_spec.o \
+	heretic/p_switch.o \
+	heretic/p_telept.o \
+	heretic/p_tick.o \
+	heretic/p_user.o \
+	heretic/r_bsp.o \
+	heretic/r_data.o \
+	heretic/r_draw.o \
+	heretic/r_main.o \
+	heretic/r_plane.o \
+	heretic/r_segs.o \
+	heretic/r_things.o \
+	heretic/sb_bar.o \
+	heretic/sounds.o \
+	heretic/s_sound.o
+
+HERETIC_DEH_OBJS = \
+	heretic/deh_ammo.o \
+	heretic/deh_frame.o \
+	heretic/deh_htext.o \
+	heretic/deh_htic.o \
+	heretic/deh_sound.o \
+	heretic/deh_thing.o \
+	heretic/deh_weapon.o
+
+HERETIC_OBJS += $(HERETIC_DEH_OBJS)
+HERETIC_OBJS += $(DEH_OBJS)
+HEXEN_OBJS = \
+	hexen/a_action.o \
+	hexen/am_map.o \
+	hexen/ct_chat.o \
+	hexen/d_net.o \
+	hexen/f_finale.o \
+	hexen/g_game.o \
+	hexen/h2_main.o \
+	hexen/hexen_icon.o \
+	hexen/info.o \
+	hexen/in_lude.o \
+	hexen/mn_menu.o \
+	hexen/m_random.o \
+	hexen/p_acs.o \
+	hexen/p_anim.o \
+	hexen/p_ceilng.o \
+	hexen/p_doors.o \
+	hexen/p_enemy.o \
+	hexen/p_floor.o \
+	hexen/p_inter.o \
+	hexen/p_lights.o \
+	hexen/p_map.o \
+	hexen/p_maputl.o \
+	hexen/p_mobj.o \
+	hexen/po_man.o \
+	hexen/p_plats.o \
+	hexen/p_pspr.o \
+	hexen/p_setup.o \
+	hexen/p_sight.o \
+	hexen/p_spec.o \
+	hexen/p_switch.o \
+	hexen/p_telept.o \
+	hexen/p_things.o \
+	hexen/p_tick.o \
+	hexen/p_user.o \
+	hexen/r_bsp.o \
+	hexen/r_data.o \
+	hexen/r_draw.o \
+	hexen/r_main.o \
+	hexen/r_plane.o \
+	hexen/r_segs.o \
+	hexen/r_things.o \
+	hexen/sb_bar.o \
+	hexen/sc_man.o \
+	hexen/sn_sonix.o \
+	hexen/sounds.o \
+	hexen/s_sound.o \
+	hexen/st_start.o \
+	hexen/sv_save.o
 
 deh_str.o: ../src/deh_str.c
-	$(CC) $(CFLAGS) $(CPPFLAGS) -c ../src/deh_str.c -o deh_str.o
+	$(CC) $(CFLAGS)  $(CPPFLAGS) -c ../src/deh_str.c -o deh_str.o
 
 d_iwad.o: ../src/d_iwad.c
-	$(CC) $(CFLAGS) $(CPPFLAGS) -c ../src/d_iwad.c -o d_iwad.o
+	$(CC) $(CFLAGS)  $(CPPFLAGS) -c ../src/d_iwad.c -o d_iwad.o
 
 d_mode.o: ../src/d_mode.c
-	$(CC) $(CFLAGS) $(CPPFLAGS) -c ../src/d_mode.c -o d_mode.o
+	$(CC) $(CFLAGS)  $(CPPFLAGS) -c ../src/d_mode.c -o d_mode.o
 
 i_main.o: ../src/i_main.c
-	$(CC) $(CFLAGS) $(CPPFLAGS) -c ../src/i_main.c -o i_main.o
+	$(CC) $(CFLAGS)  $(CPPFLAGS) -c ../src/i_main.c -o i_main.o
 
 i_system.o: ../src/i_system.c
-	$(CC) $(CFLAGS) $(CPPFLAGS) -c ../src/i_system.c -o i_system.o
+	$(CC) $(CFLAGS)  $(CPPFLAGS) -c ../src/i_system.c -o i_system.o
 
 i_timer.o: ../src/i_timer.c
-	$(CC) $(CFLAGS) $(CPPFLAGS) -c ../src/i_timer.c -o i_timer.o
+	$(CC) $(CFLAGS)  $(CPPFLAGS) -c ../src/i_timer.c -o i_timer.o
 
 m_argv.o: ../src/m_argv.c
-	$(CC) $(CFLAGS) $(CPPFLAGS) -c ../src/m_argv.c -o m_argv.o
+	$(CC) $(CFLAGS)  $(CPPFLAGS) -c ../src/m_argv.c -o m_argv.o
 
 m_config.o: ../src/m_config.c
-	$(CC) $(CFLAGS) $(CPPFLAGS) -c ../src/m_config.c -o m_config.o
+	$(CC) $(CFLAGS)  $(CPPFLAGS) -c ../src/m_config.c -o m_config.o
 
 m_controls.o: ../src/m_controls.c
-	$(CC) $(CFLAGS) $(CPPFLAGS) -c ../src/m_controls.c -o m_controls.o
+	$(CC) $(CFLAGS)  $(CPPFLAGS) -c ../src/m_controls.c -o m_controls.o
 
 m_misc.o: ../src/m_misc.c
-	$(CC) $(CFLAGS) $(CPPFLAGS) -c ../src/m_misc.c -o m_misc.o
+	$(CC) $(CFLAGS)  $(CPPFLAGS) -c ../src/m_misc.c -o m_misc.o
 
 net_io.o: ../src/net_io.c
-	$(CC) $(CFLAGS) $(CPPFLAGS) -c ../src/net_io.c -o net_io.o
+	$(CC) $(CFLAGS)  $(CPPFLAGS) -c ../src/net_io.c -o net_io.o
 
 net_packet.o: ../src/net_packet.c
-	$(CC) $(CFLAGS) $(CPPFLAGS) -c ../src/net_packet.c -o net_packet.o
+	$(CC) $(CFLAGS)  $(CPPFLAGS) -c ../src/net_packet.c -o net_packet.o
 
 net_petname.o: ../src/net_petname.c
-	$(CC) $(CFLAGS) $(CPPFLAGS) -c ../src/net_petname.c -o net_petname.o
+	$(CC) $(CFLAGS)  $(CPPFLAGS) -c ../src/net_petname.c -o net_petname.o
 
 net_query.o: ../src/net_query.c
-	$(CC) $(CFLAGS) $(CPPFLAGS) -c ../src/net_query.c -o net_query.o
+	$(CC) $(CFLAGS)  $(CPPFLAGS) -c ../src/net_query.c -o net_query.o
 
 net_sdl.o: ../src/net_sdl.c
-	$(CC) $(CFLAGS) $(CPPFLAGS) -c ../src/net_sdl.c -o net_sdl.o
+	$(CC) $(CFLAGS)  $(CPPFLAGS) -c ../src/net_sdl.c -o net_sdl.o
 
 net_structrw.o: ../src/net_structrw.c
-	$(CC) $(CFLAGS) $(CPPFLAGS) -c ../src/net_structrw.c -o net_structrw.o
+	$(CC) $(CFLAGS)  $(CPPFLAGS) -c ../src/net_structrw.c -o net_structrw.o
 
 aes_prng.o: ../src/aes_prng.c
-	$(CC) $(CFLAGS) $(CPPFLAGS) -c ../src/aes_prng.c -o aes_prng.o
-
-deh_io.o: ../src/deh_io.c
-	$(CC) $(CFLAGS) $(CPPFLAGS) -c ../src/deh_io.c -o deh_io.o
-
-deh_main.o: ../src/deh_main.c
-	$(CC) $(CFLAGS) $(CPPFLAGS) -c ../src/deh_main.c -o deh_main.o
-
-deh_mapping.o: ../src/deh_mapping.c
-	$(CC) $(CFLAGS) $(CPPFLAGS) -c ../src/deh_mapping.c -o deh_mapping.o
-
-deh_text.o: ../src/deh_text.c
-	$(CC) $(CFLAGS) $(CPPFLAGS) -c ../src/deh_text.c -o deh_text.o
+	$(CC) $(CFLAGS)  $(CPPFLAGS) -c ../src/aes_prng.c -o aes_prng.o
 
 d_event.o: ../src/d_event.c
-	$(CC) $(CFLAGS) $(CPPFLAGS) -c ../src/d_event.c -o d_event.o
+	$(CC) $(CFLAGS)  $(CPPFLAGS) -c ../src/d_event.c -o d_event.o
 
 d_loop.o: ../src/d_loop.c
-	$(CC) $(CFLAGS) $(CPPFLAGS) -c ../src/d_loop.c -o d_loop.o
+	$(CC) $(CFLAGS)  $(CPPFLAGS) -c ../src/d_loop.c -o d_loop.o
 
 gusconf.o: ../src/gusconf.c
-	$(CC) $(CFLAGS) $(CPPFLAGS) -c ../src/gusconf.c -o gusconf.o
+	$(CC) $(CFLAGS)  $(CPPFLAGS) -c ../src/gusconf.c -o gusconf.o
 
 i_cdmus.o: ../src/i_cdmus.c
-	$(CC) $(CFLAGS) $(CPPFLAGS) -c ../src/i_cdmus.c -o i_cdmus.o
+	$(CC) $(CFLAGS)  $(CPPFLAGS) -c ../src/i_cdmus.c -o i_cdmus.o
 
 i_endoom.o: ../src/i_endoom.c
-	$(CC) $(CFLAGS) $(CPPFLAGS) -c ../src/i_endoom.c -o i_endoom.o
+	$(CC) $(CFLAGS)  $(CPPFLAGS) -c ../src/i_endoom.c -o i_endoom.o
 
 i_flmusic.o: ../src/i_flmusic.c
-	$(CC) $(CFLAGS) $(CPPFLAGS) -c ../src/i_flmusic.c -o i_flmusic.o
+	$(CC) $(CFLAGS)  $(CPPFLAGS) -c ../src/i_flmusic.c -o i_flmusic.o
 
 i_glob.o: ../src/i_glob.c
-	$(CC) $(CFLAGS) $(CPPFLAGS) -c ../src/i_glob.c -o i_glob.o
+	$(CC) $(CFLAGS)  $(CPPFLAGS) -c ../src/i_glob.c -o i_glob.o
 
 i_input.o: ../src/i_input.c
-	$(CC) $(CFLAGS) $(CPPFLAGS) -c ../src/i_input.c -o i_input.o
+	$(CC) $(CFLAGS)  $(CPPFLAGS) -c ../src/i_input.c -o i_input.o
 
 i_joystick.o: ../src/i_joystick.c
-	$(CC) $(CFLAGS) $(CPPFLAGS) -c ../src/i_joystick.c -o i_joystick.o
+	$(CC) $(CFLAGS)  $(CPPFLAGS) -c ../src/i_joystick.c -o i_joystick.o
 
 i_musicpack.o: ../src/i_musicpack.c
-	$(CC) $(CFLAGS) $(CPPFLAGS) -c ../src/i_musicpack.c -o i_musicpack.o
+	$(CC) $(CFLAGS)  $(CPPFLAGS) -c ../src/i_musicpack.c -o i_musicpack.o
 
 i_oplmusic.o: ../src/i_oplmusic.c
-	$(CC) $(CFLAGS) $(CPPFLAGS) -c ../src/i_oplmusic.c -o i_oplmusic.o
+	$(CC) $(CFLAGS)  $(CPPFLAGS) -c ../src/i_oplmusic.c -o i_oplmusic.o
 
 i_pcsound.o: ../src/i_pcsound.c
-	$(CC) $(CFLAGS) $(CPPFLAGS) -c ../src/i_pcsound.c -o i_pcsound.o
+	$(CC) $(CFLAGS)  $(CPPFLAGS) -c ../src/i_pcsound.c -o i_pcsound.o
 
 i_sdlmusic.o: ../src/i_sdlmusic.c
-	$(CC) $(CFLAGS) $(CPPFLAGS) -c ../src/i_sdlmusic.c -o i_sdlmusic.o
+	$(CC) $(CFLAGS)  $(CPPFLAGS) -c ../src/i_sdlmusic.c -o i_sdlmusic.o
 
 i_sdlsound.o: ../src/i_sdlsound.c
-	$(CC) $(CFLAGS) $(CPPFLAGS) -c ../src/i_sdlsound.c -o i_sdlsound.o
+	$(CC) $(CFLAGS)  $(CPPFLAGS) -c ../src/i_sdlsound.c -o i_sdlsound.o
 
 i_sound.o: ../src/i_sound.c
-	$(CC) $(CFLAGS) $(CPPFLAGS) -c ../src/i_sound.c -o i_sound.o
+	$(CC) $(CFLAGS)  $(CPPFLAGS) -c ../src/i_sound.c -o i_sound.o
 
 i_video.o: ../src/i_video.c
-	$(CC) $(CFLAGS) $(CPPFLAGS) -c ../src/i_video.c -o i_video.o
+	$(CC) $(CFLAGS)  $(CPPFLAGS) -c ../src/i_video.c -o i_video.o
 
 i_videohr.o: ../src/i_videohr.c
-	$(CC) $(CFLAGS) $(CPPFLAGS) -c ../src/i_videohr.c -o i_videohr.o
+	$(CC) $(CFLAGS)  $(CPPFLAGS) -c ../src/i_videohr.c -o i_videohr.o
 
 i_winmusic.o: ../src/i_winmusic.c
-	$(CC) $(CFLAGS) $(CPPFLAGS) -c ../src/i_winmusic.c -o i_winmusic.o
+	$(CC) $(CFLAGS)  $(CPPFLAGS) -c ../src/i_winmusic.c -o i_winmusic.o
 
 m_bbox.o: ../src/m_bbox.c
-	$(CC) $(CFLAGS) $(CPPFLAGS) -c ../src/m_bbox.c -o m_bbox.o
+	$(CC) $(CFLAGS)  $(CPPFLAGS) -c ../src/m_bbox.c -o m_bbox.o
 
 m_cheat.o: ../src/m_cheat.c
-	$(CC) $(CFLAGS) $(CPPFLAGS) -c ../src/m_cheat.c -o m_cheat.o
+	$(CC) $(CFLAGS)  $(CPPFLAGS) -c ../src/m_cheat.c -o m_cheat.o
 
 memio.o: ../src/memio.c
-	$(CC) $(CFLAGS) $(CPPFLAGS) -c ../src/memio.c -o memio.o
+	$(CC) $(CFLAGS)  $(CPPFLAGS) -c ../src/memio.c -o memio.o
 
 m_fixed.o: ../src/m_fixed.c
-	$(CC) $(CFLAGS) $(CPPFLAGS) -c ../src/m_fixed.c -o m_fixed.o
+	$(CC) $(CFLAGS)  $(CPPFLAGS) -c ../src/m_fixed.c -o m_fixed.o
 
 midifallback.o: ../src/midifallback.c
-	$(CC) $(CFLAGS) $(CPPFLAGS) -c ../src/midifallback.c -o midifallback.o
+	$(CC) $(CFLAGS)  $(CPPFLAGS) -c ../src/midifallback.c -o midifallback.o
 
 midifile.o: ../src/midifile.c
-	$(CC) $(CFLAGS) $(CPPFLAGS) -c ../src/midifile.c -o midifile.o
+	$(CC) $(CFLAGS)  $(CPPFLAGS) -c ../src/midifile.c -o midifile.o
 
 mus2mid.o: ../src/mus2mid.c
-	$(CC) $(CFLAGS) $(CPPFLAGS) -c ../src/mus2mid.c -o mus2mid.o
+	$(CC) $(CFLAGS)  $(CPPFLAGS) -c ../src/mus2mid.c -o mus2mid.o
 
 net_client.o: ../src/net_client.c
-	$(CC) $(CFLAGS) $(CPPFLAGS) -c ../src/net_client.c -o net_client.o
+	$(CC) $(CFLAGS)  $(CPPFLAGS) -c ../src/net_client.c -o net_client.o
 
 net_common.o: ../src/net_common.c
-	$(CC) $(CFLAGS) $(CPPFLAGS) -c ../src/net_common.c -o net_common.o
+	$(CC) $(CFLAGS)  $(CPPFLAGS) -c ../src/net_common.c -o net_common.o
 
 net_dedicated.o: ../src/net_dedicated.c
-	$(CC) $(CFLAGS) $(CPPFLAGS) -c ../src/net_dedicated.c -o net_dedicated.o
+	$(CC) $(CFLAGS)  $(CPPFLAGS) -c ../src/net_dedicated.c -o net_dedicated.o
 
 net_gui.o: ../src/net_gui.c
-	$(CC) $(CFLAGS) $(CPPFLAGS) -c ../src/net_gui.c -o net_gui.o
+	$(CC) $(CFLAGS)  $(CPPFLAGS) -c ../src/net_gui.c -o net_gui.o
 
 net_loop.o: ../src/net_loop.c
-	$(CC) $(CFLAGS) $(CPPFLAGS) -c ../src/net_loop.c -o net_loop.o
+	$(CC) $(CFLAGS)  $(CPPFLAGS) -c ../src/net_loop.c -o net_loop.o
 
 net_server.o: ../src/net_server.c
-	$(CC) $(CFLAGS) $(CPPFLAGS) -c ../src/net_server.c -o net_server.o
+	$(CC) $(CFLAGS)  $(CPPFLAGS) -c ../src/net_server.c -o net_server.o
 
 p_rejectpad.o: ../src/p_rejectpad.c
-	$(CC) $(CFLAGS) $(CPPFLAGS) -c ../src/p_rejectpad.c -o p_rejectpad.o
+	$(CC) $(CFLAGS)  $(CPPFLAGS) -c ../src/p_rejectpad.c -o p_rejectpad.o
 
 sha1.o: ../src/sha1.c
-	$(CC) $(CFLAGS) $(CPPFLAGS) -c ../src/sha1.c -o sha1.o
+	$(CC) $(CFLAGS)  $(CPPFLAGS) -c ../src/sha1.c -o sha1.o
 
 tables.o: ../src/tables.c
-	$(CC) $(CFLAGS) $(CPPFLAGS) -c ../src/tables.c -o tables.o
+	$(CC) $(CFLAGS)  $(CPPFLAGS) -c ../src/tables.c -o tables.o
 
 v_diskicon.o: ../src/v_diskicon.c
-	$(CC) $(CFLAGS) $(CPPFLAGS) -c ../src/v_diskicon.c -o v_diskicon.o
+	$(CC) $(CFLAGS)  $(CPPFLAGS) -c ../src/v_diskicon.c -o v_diskicon.o
 
 v_video.o: ../src/v_video.c
-	$(CC) $(CFLAGS) $(CPPFLAGS) -c ../src/v_video.c -o v_video.o
+	$(CC) $(CFLAGS)  $(CPPFLAGS) -c ../src/v_video.c -o v_video.o
 
 w_checksum.o: ../src/w_checksum.c
-	$(CC) $(CFLAGS) $(CPPFLAGS) -c ../src/w_checksum.c -o w_checksum.o
+	$(CC) $(CFLAGS)  $(CPPFLAGS) -c ../src/w_checksum.c -o w_checksum.o
 
 w_file.o: ../src/w_file.c
-	$(CC) $(CFLAGS) $(CPPFLAGS) -c ../src/w_file.c -o w_file.o
+	$(CC) $(CFLAGS)  $(CPPFLAGS) -c ../src/w_file.c -o w_file.o
 
 w_file_posix.o: ../src/w_file_posix.c
-	$(CC) $(CFLAGS) $(CPPFLAGS) -c ../src/w_file_posix.c -o w_file_posix.o
+	$(CC) $(CFLAGS)  $(CPPFLAGS) -c ../src/w_file_posix.c -o w_file_posix.o
 
 w_file_stdc.o: ../src/w_file_stdc.c
-	$(CC) $(CFLAGS) $(CPPFLAGS) -c ../src/w_file_stdc.c -o w_file_stdc.o
+	$(CC) $(CFLAGS)  $(CPPFLAGS) -c ../src/w_file_stdc.c -o w_file_stdc.o
 
 w_file_win32.o: ../src/w_file_win32.c
-	$(CC) $(CFLAGS) $(CPPFLAGS) -c ../src/w_file_win32.c -o w_file_win32.o
+	$(CC) $(CFLAGS)  $(CPPFLAGS) -c ../src/w_file_win32.c -o w_file_win32.o
 
 w_main.o: ../src/w_main.c
-	$(CC) $(CFLAGS) $(CPPFLAGS) -c ../src/w_main.c -o w_main.o
+	$(CC) $(CFLAGS)  $(CPPFLAGS) -c ../src/w_main.c -o w_main.o
 
 w_merge.o: ../src/w_merge.c
-	$(CC) $(CFLAGS) $(CPPFLAGS) -c ../src/w_merge.c -o w_merge.o
+	$(CC) $(CFLAGS)  $(CPPFLAGS) -c ../src/w_merge.c -o w_merge.o
 
 w_wad.o: ../src/w_wad.c
-	$(CC) $(CFLAGS) $(CPPFLAGS) -c ../src/w_wad.c -o w_wad.o
+	$(CC) $(CFLAGS)  $(CPPFLAGS) -c ../src/w_wad.c -o w_wad.o
 
 z_zone.o: ../src/z_zone.c
-	$(CC) $(CFLAGS) $(CPPFLAGS) -c ../src/z_zone.c -o z_zone.o
+	$(CC) $(CFLAGS)  $(CPPFLAGS) -c ../src/z_zone.c -o z_zone.o
 
 z_native.o: ../src/z_native.c
-	$(CC) $(CFLAGS) $(CPPFLAGS) -c ../src/z_native.c -o z_native.o
+	$(CC) $(CFLAGS)  $(CPPFLAGS) -c ../src/z_native.c -o z_native.o
 
-am_map.o: ../src/doom/am_map.c
-	$(CC) $(CFLAGS) $(CPPFLAGS) -c ../src/doom/am_map.c -o am_map.o
+deh_io.o: ../src/deh_io.c
+	$(CC) $(CFLAGS)  $(CPPFLAGS) -c ../src/deh_io.c -o deh_io.o
 
-deh_ammo.o: ../src/doom/deh_ammo.c
-	$(CC) $(CFLAGS) $(CPPFLAGS) -c ../src/doom/deh_ammo.c -o deh_ammo.o
+deh_main.o: ../src/deh_main.c
+	$(CC) $(CFLAGS)  $(CPPFLAGS) -c ../src/deh_main.c -o deh_main.o
 
-deh_bexstr.o: ../src/doom/deh_bexstr.c
-	$(CC) $(CFLAGS) $(CPPFLAGS) -c ../src/doom/deh_bexstr.c -o deh_bexstr.o
+deh_mapping.o: ../src/deh_mapping.c
+	$(CC) $(CFLAGS)  $(CPPFLAGS) -c ../src/deh_mapping.c -o deh_mapping.o
 
-deh_cheat.o: ../src/doom/deh_cheat.c
-	$(CC) $(CFLAGS) $(CPPFLAGS) -c ../src/doom/deh_cheat.c -o deh_cheat.o
+deh_text.o: ../src/deh_text.c
+	$(CC) $(CFLAGS)  $(CPPFLAGS) -c ../src/deh_text.c -o deh_text.o
 
-deh_doom.o: ../src/doom/deh_doom.c
-	$(CC) $(CFLAGS) $(CPPFLAGS) -c ../src/doom/deh_doom.c -o deh_doom.o
+doom/am_map.o: ../src/doom/am_map.c
+	$(CC) $(CFLAGS) -I../src/doom $(CPPFLAGS) -c ../src/doom/am_map.c -o doom/am_map.o
 
-deh_frame.o: ../src/doom/deh_frame.c
-	$(CC) $(CFLAGS) $(CPPFLAGS) -c ../src/doom/deh_frame.c -o deh_frame.o
+doom/d_items.o: ../src/doom/d_items.c
+	$(CC) $(CFLAGS) -I../src/doom $(CPPFLAGS) -c ../src/doom/d_items.c -o doom/d_items.o
 
-deh_misc.o: ../src/doom/deh_misc.c
-	$(CC) $(CFLAGS) $(CPPFLAGS) -c ../src/doom/deh_misc.c -o deh_misc.o
+doom/d_main.o: ../src/doom/d_main.c
+	$(CC) $(CFLAGS) -I../src/doom $(CPPFLAGS) -c ../src/doom/d_main.c -o doom/d_main.o
 
-deh_ptr.o: ../src/doom/deh_ptr.c
-	$(CC) $(CFLAGS) $(CPPFLAGS) -c ../src/doom/deh_ptr.c -o deh_ptr.o
+doom/d_net.o: ../src/doom/d_net.c
+	$(CC) $(CFLAGS) -I../src/doom $(CPPFLAGS) -c ../src/doom/d_net.c -o doom/d_net.o
 
-deh_sound.o: ../src/doom/deh_sound.c
-	$(CC) $(CFLAGS) $(CPPFLAGS) -c ../src/doom/deh_sound.c -o deh_sound.o
+doom/doomdef.o: ../src/doom/doomdef.c
+	$(CC) $(CFLAGS) -I../src/doom $(CPPFLAGS) -c ../src/doom/doomdef.c -o doom/doomdef.o
 
-deh_thing.o: ../src/doom/deh_thing.c
-	$(CC) $(CFLAGS) $(CPPFLAGS) -c ../src/doom/deh_thing.c -o deh_thing.o
+doom/doom_icon.o: ../src/doom/doom_icon.c
+	$(CC) $(CFLAGS) -I../src/doom $(CPPFLAGS) -c ../src/doom/doom_icon.c -o doom/doom_icon.o
 
-deh_weapon.o: ../src/doom/deh_weapon.c
-	$(CC) $(CFLAGS) $(CPPFLAGS) -c ../src/doom/deh_weapon.c -o deh_weapon.o
+doom/doomstat.o: ../src/doom/doomstat.c
+	$(CC) $(CFLAGS) -I../src/doom $(CPPFLAGS) -c ../src/doom/doomstat.c -o doom/doomstat.o
 
-d_items.o: ../src/doom/d_items.c
-	$(CC) $(CFLAGS) $(CPPFLAGS) -c ../src/doom/d_items.c -o d_items.o
+doom/dstrings.o: ../src/doom/dstrings.c
+	$(CC) $(CFLAGS) -I../src/doom $(CPPFLAGS) -c ../src/doom/dstrings.c -o doom/dstrings.o
 
-d_main.o: ../src/doom/d_main.c
-	$(CC) $(CFLAGS) $(CPPFLAGS) -c ../src/doom/d_main.c -o d_main.o
+doom/f_finale.o: ../src/doom/f_finale.c
+	$(CC) $(CFLAGS) -I../src/doom $(CPPFLAGS) -c ../src/doom/f_finale.c -o doom/f_finale.o
 
-d_net.o: ../src/doom/d_net.c
-	$(CC) $(CFLAGS) $(CPPFLAGS) -c ../src/doom/d_net.c -o d_net.o
+doom/f_wipe.o: ../src/doom/f_wipe.c
+	$(CC) $(CFLAGS) -I../src/doom $(CPPFLAGS) -c ../src/doom/f_wipe.c -o doom/f_wipe.o
 
-doomdef.o: ../src/doom/doomdef.c
-	$(CC) $(CFLAGS) $(CPPFLAGS) -c ../src/doom/doomdef.c -o doomdef.o
+doom/g_game.o: ../src/doom/g_game.c
+	$(CC) $(CFLAGS) -I../src/doom $(CPPFLAGS) -c ../src/doom/g_game.c -o doom/g_game.o
 
-doom_icon.o: ../src/doom/doom_icon.c
-	$(CC) $(CFLAGS) $(CPPFLAGS) -c ../src/doom/doom_icon.c -o doom_icon.o
+doom/hu_lib.o: ../src/doom/hu_lib.c
+	$(CC) $(CFLAGS) -I../src/doom $(CPPFLAGS) -c ../src/doom/hu_lib.c -o doom/hu_lib.o
 
-doomstat.o: ../src/doom/doomstat.c
-	$(CC) $(CFLAGS) $(CPPFLAGS) -c ../src/doom/doomstat.c -o doomstat.o
+doom/hu_stuff.o: ../src/doom/hu_stuff.c
+	$(CC) $(CFLAGS) -I../src/doom $(CPPFLAGS) -c ../src/doom/hu_stuff.c -o doom/hu_stuff.o
 
-dstrings.o: ../src/doom/dstrings.c
-	$(CC) $(CFLAGS) $(CPPFLAGS) -c ../src/doom/dstrings.c -o dstrings.o
+doom/info.o: ../src/doom/info.c
+	$(CC) $(CFLAGS) -I../src/doom $(CPPFLAGS) -c ../src/doom/info.c -o doom/info.o
 
-f_finale.o: ../src/doom/f_finale.c
-	$(CC) $(CFLAGS) $(CPPFLAGS) -c ../src/doom/f_finale.c -o f_finale.o
+doom/m_menu.o: ../src/doom/m_menu.c
+	$(CC) $(CFLAGS) -I../src/doom $(CPPFLAGS) -c ../src/doom/m_menu.c -o doom/m_menu.o
 
-f_wipe.o: ../src/doom/f_wipe.c
-	$(CC) $(CFLAGS) $(CPPFLAGS) -c ../src/doom/f_wipe.c -o f_wipe.o
+doom/m_random.o: ../src/doom/m_random.c
+	$(CC) $(CFLAGS) -I../src/doom $(CPPFLAGS) -c ../src/doom/m_random.c -o doom/m_random.o
 
-g_game.o: ../src/doom/g_game.c
-	$(CC) $(CFLAGS) $(CPPFLAGS) -c ../src/doom/g_game.c -o g_game.o
+doom/p_ceilng.o: ../src/doom/p_ceilng.c
+	$(CC) $(CFLAGS) -I../src/doom $(CPPFLAGS) -c ../src/doom/p_ceilng.c -o doom/p_ceilng.o
 
-hu_lib.o: ../src/doom/hu_lib.c
-	$(CC) $(CFLAGS) $(CPPFLAGS) -c ../src/doom/hu_lib.c -o hu_lib.o
+doom/p_doors.o: ../src/doom/p_doors.c
+	$(CC) $(CFLAGS) -I../src/doom $(CPPFLAGS) -c ../src/doom/p_doors.c -o doom/p_doors.o
 
-hu_stuff.o: ../src/doom/hu_stuff.c
-	$(CC) $(CFLAGS) $(CPPFLAGS) -c ../src/doom/hu_stuff.c -o hu_stuff.o
+doom/p_enemy.o: ../src/doom/p_enemy.c
+	$(CC) $(CFLAGS) -I../src/doom $(CPPFLAGS) -c ../src/doom/p_enemy.c -o doom/p_enemy.o
 
-info.o: ../src/doom/info.c
-	$(CC) $(CFLAGS) $(CPPFLAGS) -c ../src/doom/info.c -o info.o
+doom/p_floor.o: ../src/doom/p_floor.c
+	$(CC) $(CFLAGS) -I../src/doom $(CPPFLAGS) -c ../src/doom/p_floor.c -o doom/p_floor.o
 
-m_menu.o: ../src/doom/m_menu.c
-	$(CC) $(CFLAGS) $(CPPFLAGS) -c ../src/doom/m_menu.c -o m_menu.o
+doom/p_inter.o: ../src/doom/p_inter.c
+	$(CC) $(CFLAGS) -I../src/doom $(CPPFLAGS) -c ../src/doom/p_inter.c -o doom/p_inter.o
 
-m_random.o: ../src/doom/m_random.c
-	$(CC) $(CFLAGS) $(CPPFLAGS) -c ../src/doom/m_random.c -o m_random.o
+doom/p_lights.o: ../src/doom/p_lights.c
+	$(CC) $(CFLAGS) -I../src/doom $(CPPFLAGS) -c ../src/doom/p_lights.c -o doom/p_lights.o
 
-p_ceilng.o: ../src/doom/p_ceilng.c
-	$(CC) $(CFLAGS) $(CPPFLAGS) -c ../src/doom/p_ceilng.c -o p_ceilng.o
+doom/p_map.o: ../src/doom/p_map.c
+	$(CC) $(CFLAGS) -I../src/doom $(CPPFLAGS) -c ../src/doom/p_map.c -o doom/p_map.o
 
-p_doors.o: ../src/doom/p_doors.c
-	$(CC) $(CFLAGS) $(CPPFLAGS) -c ../src/doom/p_doors.c -o p_doors.o
+doom/p_maputl.o: ../src/doom/p_maputl.c
+	$(CC) $(CFLAGS) -I../src/doom $(CPPFLAGS) -c ../src/doom/p_maputl.c -o doom/p_maputl.o
 
-p_enemy.o: ../src/doom/p_enemy.c
-	$(CC) $(CFLAGS) $(CPPFLAGS) -c ../src/doom/p_enemy.c -o p_enemy.o
+doom/p_mobj.o: ../src/doom/p_mobj.c
+	$(CC) $(CFLAGS) -I../src/doom $(CPPFLAGS) -c ../src/doom/p_mobj.c -o doom/p_mobj.o
 
-p_floor.o: ../src/doom/p_floor.c
-	$(CC) $(CFLAGS) $(CPPFLAGS) -c ../src/doom/p_floor.c -o p_floor.o
+doom/p_plats.o: ../src/doom/p_plats.c
+	$(CC) $(CFLAGS) -I../src/doom $(CPPFLAGS) -c ../src/doom/p_plats.c -o doom/p_plats.o
 
-p_inter.o: ../src/doom/p_inter.c
-	$(CC) $(CFLAGS) $(CPPFLAGS) -c ../src/doom/p_inter.c -o p_inter.o
+doom/p_pspr.o: ../src/doom/p_pspr.c
+	$(CC) $(CFLAGS) -I../src/doom $(CPPFLAGS) -c ../src/doom/p_pspr.c -o doom/p_pspr.o
 
-p_lights.o: ../src/doom/p_lights.c
-	$(CC) $(CFLAGS) $(CPPFLAGS) -c ../src/doom/p_lights.c -o p_lights.o
+doom/p_saveg.o: ../src/doom/p_saveg.c
+	$(CC) $(CFLAGS) -I../src/doom $(CPPFLAGS) -c ../src/doom/p_saveg.c -o doom/p_saveg.o
 
-p_map.o: ../src/doom/p_map.c
-	$(CC) $(CFLAGS) $(CPPFLAGS) -c ../src/doom/p_map.c -o p_map.o
+doom/p_setup.o: ../src/doom/p_setup.c
+	$(CC) $(CFLAGS) -I../src/doom $(CPPFLAGS) -c ../src/doom/p_setup.c -o doom/p_setup.o
 
-p_maputl.o: ../src/doom/p_maputl.c
-	$(CC) $(CFLAGS) $(CPPFLAGS) -c ../src/doom/p_maputl.c -o p_maputl.o
+doom/p_sight.o: ../src/doom/p_sight.c
+	$(CC) $(CFLAGS) -I../src/doom $(CPPFLAGS) -c ../src/doom/p_sight.c -o doom/p_sight.o
 
-p_mobj.o: ../src/doom/p_mobj.c
-	$(CC) $(CFLAGS) $(CPPFLAGS) -c ../src/doom/p_mobj.c -o p_mobj.o
+doom/p_spec.o: ../src/doom/p_spec.c
+	$(CC) $(CFLAGS) -I../src/doom $(CPPFLAGS) -c ../src/doom/p_spec.c -o doom/p_spec.o
 
-p_plats.o: ../src/doom/p_plats.c
-	$(CC) $(CFLAGS) $(CPPFLAGS) -c ../src/doom/p_plats.c -o p_plats.o
+doom/p_switch.o: ../src/doom/p_switch.c
+	$(CC) $(CFLAGS) -I../src/doom $(CPPFLAGS) -c ../src/doom/p_switch.c -o doom/p_switch.o
 
-p_pspr.o: ../src/doom/p_pspr.c
-	$(CC) $(CFLAGS) $(CPPFLAGS) -c ../src/doom/p_pspr.c -o p_pspr.o
+doom/p_telept.o: ../src/doom/p_telept.c
+	$(CC) $(CFLAGS) -I../src/doom $(CPPFLAGS) -c ../src/doom/p_telept.c -o doom/p_telept.o
 
-p_saveg.o: ../src/doom/p_saveg.c
-	$(CC) $(CFLAGS) $(CPPFLAGS) -c ../src/doom/p_saveg.c -o p_saveg.o
+doom/p_tick.o: ../src/doom/p_tick.c
+	$(CC) $(CFLAGS) -I../src/doom $(CPPFLAGS) -c ../src/doom/p_tick.c -o doom/p_tick.o
 
-p_setup.o: ../src/doom/p_setup.c
-	$(CC) $(CFLAGS) $(CPPFLAGS) -c ../src/doom/p_setup.c -o p_setup.o
+doom/p_user.o: ../src/doom/p_user.c
+	$(CC) $(CFLAGS) -I../src/doom $(CPPFLAGS) -c ../src/doom/p_user.c -o doom/p_user.o
 
-p_sight.o: ../src/doom/p_sight.c
-	$(CC) $(CFLAGS) $(CPPFLAGS) -c ../src/doom/p_sight.c -o p_sight.o
+doom/r_bsp.o: ../src/doom/r_bsp.c
+	$(CC) $(CFLAGS) -I../src/doom $(CPPFLAGS) -c ../src/doom/r_bsp.c -o doom/r_bsp.o
 
-p_spec.o: ../src/doom/p_spec.c
-	$(CC) $(CFLAGS) $(CPPFLAGS) -c ../src/doom/p_spec.c -o p_spec.o
+doom/r_data.o: ../src/doom/r_data.c
+	$(CC) $(CFLAGS) -I../src/doom $(CPPFLAGS) -c ../src/doom/r_data.c -o doom/r_data.o
 
-p_switch.o: ../src/doom/p_switch.c
-	$(CC) $(CFLAGS) $(CPPFLAGS) -c ../src/doom/p_switch.c -o p_switch.o
+doom/r_draw.o: ../src/doom/r_draw.c
+	$(CC) $(CFLAGS) -I../src/doom $(CPPFLAGS) -c ../src/doom/r_draw.c -o doom/r_draw.o
 
-p_telept.o: ../src/doom/p_telept.c
-	$(CC) $(CFLAGS) $(CPPFLAGS) -c ../src/doom/p_telept.c -o p_telept.o
+doom/r_main.o: ../src/doom/r_main.c
+	$(CC) $(CFLAGS) -I../src/doom $(CPPFLAGS) -c ../src/doom/r_main.c -o doom/r_main.o
 
-p_tick.o: ../src/doom/p_tick.c
-	$(CC) $(CFLAGS) $(CPPFLAGS) -c ../src/doom/p_tick.c -o p_tick.o
+doom/r_plane.o: ../src/doom/r_plane.c
+	$(CC) $(CFLAGS) -I../src/doom $(CPPFLAGS) -c ../src/doom/r_plane.c -o doom/r_plane.o
 
-p_user.o: ../src/doom/p_user.c
-	$(CC) $(CFLAGS) $(CPPFLAGS) -c ../src/doom/p_user.c -o p_user.o
+doom/r_segs.o: ../src/doom/r_segs.c
+	$(CC) $(CFLAGS) -I../src/doom $(CPPFLAGS) -c ../src/doom/r_segs.c -o doom/r_segs.o
 
-r_bsp.o: ../src/doom/r_bsp.c
-	$(CC) $(CFLAGS) $(CPPFLAGS) -c ../src/doom/r_bsp.c -o r_bsp.o
+doom/r_sky.o: ../src/doom/r_sky.c
+	$(CC) $(CFLAGS) -I../src/doom $(CPPFLAGS) -c ../src/doom/r_sky.c -o doom/r_sky.o
 
-r_data.o: ../src/doom/r_data.c
-	$(CC) $(CFLAGS) $(CPPFLAGS) -c ../src/doom/r_data.c -o r_data.o
+doom/r_things.o: ../src/doom/r_things.c
+	$(CC) $(CFLAGS) -I../src/doom $(CPPFLAGS) -c ../src/doom/r_things.c -o doom/r_things.o
 
-r_draw.o: ../src/doom/r_draw.c
-	$(CC) $(CFLAGS) $(CPPFLAGS) -c ../src/doom/r_draw.c -o r_draw.o
+doom/sounds.o: ../src/doom/sounds.c
+	$(CC) $(CFLAGS) -I../src/doom $(CPPFLAGS) -c ../src/doom/sounds.c -o doom/sounds.o
 
-r_main.o: ../src/doom/r_main.c
-	$(CC) $(CFLAGS) $(CPPFLAGS) -c ../src/doom/r_main.c -o r_main.o
+doom/s_sound.o: ../src/doom/s_sound.c
+	$(CC) $(CFLAGS) -I../src/doom $(CPPFLAGS) -c ../src/doom/s_sound.c -o doom/s_sound.o
 
-r_plane.o: ../src/doom/r_plane.c
-	$(CC) $(CFLAGS) $(CPPFLAGS) -c ../src/doom/r_plane.c -o r_plane.o
+doom/statdump.o: ../src/doom/statdump.c
+	$(CC) $(CFLAGS) -I../src/doom $(CPPFLAGS) -c ../src/doom/statdump.c -o doom/statdump.o
 
-r_segs.o: ../src/doom/r_segs.c
-	$(CC) $(CFLAGS) $(CPPFLAGS) -c ../src/doom/r_segs.c -o r_segs.o
+doom/st_lib.o: ../src/doom/st_lib.c
+	$(CC) $(CFLAGS) -I../src/doom $(CPPFLAGS) -c ../src/doom/st_lib.c -o doom/st_lib.o
 
-r_sky.o: ../src/doom/r_sky.c
-	$(CC) $(CFLAGS) $(CPPFLAGS) -c ../src/doom/r_sky.c -o r_sky.o
+doom/st_stuff.o: ../src/doom/st_stuff.c
+	$(CC) $(CFLAGS) -I../src/doom $(CPPFLAGS) -c ../src/doom/st_stuff.c -o doom/st_stuff.o
 
-r_things.o: ../src/doom/r_things.c
-	$(CC) $(CFLAGS) $(CPPFLAGS) -c ../src/doom/r_things.c -o r_things.o
+doom/wi_stuff.o: ../src/doom/wi_stuff.c
+	$(CC) $(CFLAGS) -I../src/doom $(CPPFLAGS) -c ../src/doom/wi_stuff.c -o doom/wi_stuff.o
 
-sounds.o: ../src/doom/sounds.c
-	$(CC) $(CFLAGS) $(CPPFLAGS) -c ../src/doom/sounds.c -o sounds.o
+doom/deh_ammo.o: ../src/doom/deh_ammo.c
+	$(CC) $(CFLAGS) -I../src/doom $(CPPFLAGS) -c ../src/doom/deh_ammo.c -o doom/deh_ammo.o
 
-s_sound.o: ../src/doom/s_sound.c
-	$(CC) $(CFLAGS) $(CPPFLAGS) -c ../src/doom/s_sound.c -o s_sound.o
+doom/deh_bexstr.o: ../src/doom/deh_bexstr.c
+	$(CC) $(CFLAGS) -I../src/doom $(CPPFLAGS) -c ../src/doom/deh_bexstr.c -o doom/deh_bexstr.o
 
-statdump.o: ../src/doom/statdump.c
-	$(CC) $(CFLAGS) $(CPPFLAGS) -c ../src/doom/statdump.c -o statdump.o
+doom/deh_cheat.o: ../src/doom/deh_cheat.c
+	$(CC) $(CFLAGS) -I../src/doom $(CPPFLAGS) -c ../src/doom/deh_cheat.c -o doom/deh_cheat.o
 
-st_lib.o: ../src/doom/st_lib.c
-	$(CC) $(CFLAGS) $(CPPFLAGS) -c ../src/doom/st_lib.c -o st_lib.o
+doom/deh_doom.o: ../src/doom/deh_doom.c
+	$(CC) $(CFLAGS) -I../src/doom $(CPPFLAGS) -c ../src/doom/deh_doom.c -o doom/deh_doom.o
 
-st_stuff.o: ../src/doom/st_stuff.c
-	$(CC) $(CFLAGS) $(CPPFLAGS) -c ../src/doom/st_stuff.c -o st_stuff.o
+doom/deh_frame.o: ../src/doom/deh_frame.c
+	$(CC) $(CFLAGS) -I../src/doom $(CPPFLAGS) -c ../src/doom/deh_frame.c -o doom/deh_frame.o
 
-wi_stuff.o: ../src/doom/wi_stuff.c
-	$(CC) $(CFLAGS) $(CPPFLAGS) -c ../src/doom/wi_stuff.c -o wi_stuff.o
+doom/deh_misc.o: ../src/doom/deh_misc.c
+	$(CC) $(CFLAGS) -I../src/doom $(CPPFLAGS) -c ../src/doom/deh_misc.c -o doom/deh_misc.o
+
+doom/deh_ptr.o: ../src/doom/deh_ptr.c
+	$(CC) $(CFLAGS) -I../src/doom $(CPPFLAGS) -c ../src/doom/deh_ptr.c -o doom/deh_ptr.o
+
+doom/deh_sound.o: ../src/doom/deh_sound.c
+	$(CC) $(CFLAGS) -I../src/doom $(CPPFLAGS) -c ../src/doom/deh_sound.c -o doom/deh_sound.o
+
+doom/deh_thing.o: ../src/doom/deh_thing.c
+	$(CC) $(CFLAGS) -I../src/doom $(CPPFLAGS) -c ../src/doom/deh_thing.c -o doom/deh_thing.o
+
+doom/deh_weapon.o: ../src/doom/deh_weapon.c
+	$(CC) $(CFLAGS) -I../src/doom $(CPPFLAGS) -c ../src/doom/deh_weapon.c -o doom/deh_weapon.o
 
 txt_button.o: ../textscreen/txt_button.c
-	$(CC) $(CFLAGS) $(CPPFLAGS) -c ../textscreen/txt_button.c -o txt_button.o
+	$(CC) $(CFLAGS)  $(CPPFLAGS) -c ../textscreen/txt_button.c -o txt_button.o
 
 txt_checkbox.o: ../textscreen/txt_checkbox.c
-	$(CC) $(CFLAGS) $(CPPFLAGS) -c ../textscreen/txt_checkbox.c -o txt_checkbox.o
+	$(CC) $(CFLAGS)  $(CPPFLAGS) -c ../textscreen/txt_checkbox.c -o txt_checkbox.o
 
 txt_conditional.o: ../textscreen/txt_conditional.c
-	$(CC) $(CFLAGS) $(CPPFLAGS) -c ../textscreen/txt_conditional.c -o txt_conditional.o
+	$(CC) $(CFLAGS)  $(CPPFLAGS) -c ../textscreen/txt_conditional.c -o txt_conditional.o
 
 txt_desktop.o: ../textscreen/txt_desktop.c
-	$(CC) $(CFLAGS) $(CPPFLAGS) -c ../textscreen/txt_desktop.c -o txt_desktop.o
+	$(CC) $(CFLAGS)  $(CPPFLAGS) -c ../textscreen/txt_desktop.c -o txt_desktop.o
 
 txt_dropdown.o: ../textscreen/txt_dropdown.c
-	$(CC) $(CFLAGS) $(CPPFLAGS) -c ../textscreen/txt_dropdown.c -o txt_dropdown.o
+	$(CC) $(CFLAGS)  $(CPPFLAGS) -c ../textscreen/txt_dropdown.c -o txt_dropdown.o
 
 txt_fileselect.o: ../textscreen/txt_fileselect.c
-	$(CC) $(CFLAGS) $(CPPFLAGS) -c ../textscreen/txt_fileselect.c -o txt_fileselect.o
+	$(CC) $(CFLAGS)  $(CPPFLAGS) -c ../textscreen/txt_fileselect.c -o txt_fileselect.o
 
 txt_gui.o: ../textscreen/txt_gui.c
-	$(CC) $(CFLAGS) $(CPPFLAGS) -c ../textscreen/txt_gui.c -o txt_gui.o
+	$(CC) $(CFLAGS)  $(CPPFLAGS) -c ../textscreen/txt_gui.c -o txt_gui.o
 
 txt_inputbox.o: ../textscreen/txt_inputbox.c
-	$(CC) $(CFLAGS) $(CPPFLAGS) -c ../textscreen/txt_inputbox.c -o txt_inputbox.o
+	$(CC) $(CFLAGS)  $(CPPFLAGS) -c ../textscreen/txt_inputbox.c -o txt_inputbox.o
 
 txt_io.o: ../textscreen/txt_io.c
-	$(CC) $(CFLAGS) $(CPPFLAGS) -c ../textscreen/txt_io.c -o txt_io.o
+	$(CC) $(CFLAGS)  $(CPPFLAGS) -c ../textscreen/txt_io.c -o txt_io.o
 
 txt_label.o: ../textscreen/txt_label.c
-	$(CC) $(CFLAGS) $(CPPFLAGS) -c ../textscreen/txt_label.c -o txt_label.o
+	$(CC) $(CFLAGS)  $(CPPFLAGS) -c ../textscreen/txt_label.c -o txt_label.o
 
 txt_radiobutton.o: ../textscreen/txt_radiobutton.c
-	$(CC) $(CFLAGS) $(CPPFLAGS) -c ../textscreen/txt_radiobutton.c -o txt_radiobutton.o
+	$(CC) $(CFLAGS)  $(CPPFLAGS) -c ../textscreen/txt_radiobutton.c -o txt_radiobutton.o
 
 txt_scrollpane.o: ../textscreen/txt_scrollpane.c
-	$(CC) $(CFLAGS) $(CPPFLAGS) -c ../textscreen/txt_scrollpane.c -o txt_scrollpane.o
+	$(CC) $(CFLAGS)  $(CPPFLAGS) -c ../textscreen/txt_scrollpane.c -o txt_scrollpane.o
 
 txt_sdl.o: ../textscreen/txt_sdl.c
-	$(CC) $(CFLAGS) $(CPPFLAGS) -c ../textscreen/txt_sdl.c -o txt_sdl.o
+	$(CC) $(CFLAGS)  $(CPPFLAGS) -c ../textscreen/txt_sdl.c -o txt_sdl.o
 
 txt_separator.o: ../textscreen/txt_separator.c
-	$(CC) $(CFLAGS) $(CPPFLAGS) -c ../textscreen/txt_separator.c -o txt_separator.o
+	$(CC) $(CFLAGS)  $(CPPFLAGS) -c ../textscreen/txt_separator.c -o txt_separator.o
 
 txt_spinctrl.o: ../textscreen/txt_spinctrl.c
-	$(CC) $(CFLAGS) $(CPPFLAGS) -c ../textscreen/txt_spinctrl.c -o txt_spinctrl.o
+	$(CC) $(CFLAGS)  $(CPPFLAGS) -c ../textscreen/txt_spinctrl.c -o txt_spinctrl.o
 
 txt_strut.o: ../textscreen/txt_strut.c
-	$(CC) $(CFLAGS) $(CPPFLAGS) -c ../textscreen/txt_strut.c -o txt_strut.o
+	$(CC) $(CFLAGS)  $(CPPFLAGS) -c ../textscreen/txt_strut.c -o txt_strut.o
 
 txt_table.o: ../textscreen/txt_table.c
-	$(CC) $(CFLAGS) $(CPPFLAGS) -c ../textscreen/txt_table.c -o txt_table.o
+	$(CC) $(CFLAGS)  $(CPPFLAGS) -c ../textscreen/txt_table.c -o txt_table.o
 
 txt_utf8.o: ../textscreen/txt_utf8.c
-	$(CC) $(CFLAGS) $(CPPFLAGS) -c ../textscreen/txt_utf8.c -o txt_utf8.o
+	$(CC) $(CFLAGS)  $(CPPFLAGS) -c ../textscreen/txt_utf8.c -o txt_utf8.o
 
 txt_widget.o: ../textscreen/txt_widget.c
-	$(CC) $(CFLAGS) $(CPPFLAGS) -c ../textscreen/txt_widget.c -o txt_widget.o
+	$(CC) $(CFLAGS)  $(CPPFLAGS) -c ../textscreen/txt_widget.c -o txt_widget.o
 
 txt_window_action.o: ../textscreen/txt_window_action.c
-	$(CC) $(CFLAGS) $(CPPFLAGS) -c ../textscreen/txt_window_action.c -o txt_window_action.o
+	$(CC) $(CFLAGS)  $(CPPFLAGS) -c ../textscreen/txt_window_action.c -o txt_window_action.o
 
 txt_window.o: ../textscreen/txt_window.c
-	$(CC) $(CFLAGS) $(CPPFLAGS) -c ../textscreen/txt_window.c -o txt_window.o
+	$(CC) $(CFLAGS)  $(CPPFLAGS) -c ../textscreen/txt_window.c -o txt_window.o
 
 pcsound_bsd.o: ../pcsound/pcsound_bsd.c
-	$(CC) $(CFLAGS) $(CPPFLAGS) -c ../pcsound/pcsound_bsd.c -o pcsound_bsd.o
+	$(CC) $(CFLAGS)  $(CPPFLAGS) -c ../pcsound/pcsound_bsd.c -o pcsound_bsd.o
 
 pcsound.o: ../pcsound/pcsound.c
-	$(CC) $(CFLAGS) $(CPPFLAGS) -c ../pcsound/pcsound.c -o pcsound.o
+	$(CC) $(CFLAGS)  $(CPPFLAGS) -c ../pcsound/pcsound.c -o pcsound.o
 
 pcsound_linux.o: ../pcsound/pcsound_linux.c
-	$(CC) $(CFLAGS) $(CPPFLAGS) -c ../pcsound/pcsound_linux.c -o pcsound_linux.o
+	$(CC) $(CFLAGS)  $(CPPFLAGS) -c ../pcsound/pcsound_linux.c -o pcsound_linux.o
 
 pcsound_sdl.o: ../pcsound/pcsound_sdl.c
-	$(CC) $(CFLAGS) $(CPPFLAGS) -c ../pcsound/pcsound_sdl.c -o pcsound_sdl.o
+	$(CC) $(CFLAGS)  $(CPPFLAGS) -c ../pcsound/pcsound_sdl.c -o pcsound_sdl.o
 
 pcsound_win32.o: ../pcsound/pcsound_win32.c
-	$(CC) $(CFLAGS) $(CPPFLAGS) -c ../pcsound/pcsound_win32.c -o pcsound_win32.o
+	$(CC) $(CFLAGS)  $(CPPFLAGS) -c ../pcsound/pcsound_win32.c -o pcsound_win32.o
 
 compatibility.o: ../src/setup/compatibility.c
-	$(CC) $(CFLAGS) $(CPPFLAGS) -c ../src/setup/compatibility.c -o compatibility.o
+	$(CC) $(CFLAGS)  $(CPPFLAGS) -c ../src/setup/compatibility.c -o compatibility.o
 
 display.o: ../src/setup/display.c
-	$(CC) $(CFLAGS) $(CPPFLAGS) -c ../src/setup/display.c -o display.o
+	$(CC) $(CFLAGS)  $(CPPFLAGS) -c ../src/setup/display.c -o display.o
 
 execute.o: ../src/setup/execute.c
-	$(CC) $(CFLAGS) $(CPPFLAGS) -c ../src/setup/execute.c -o execute.o
+	$(CC) $(CFLAGS)  $(CPPFLAGS) -c ../src/setup/execute.c -o execute.o
 
 joystick.o: ../src/setup/joystick.c
-	$(CC) $(CFLAGS) $(CPPFLAGS) -c ../src/setup/joystick.c -o joystick.o
+	$(CC) $(CFLAGS)  $(CPPFLAGS) -c ../src/setup/joystick.c -o joystick.o
 
 keyboard.o: ../src/setup/keyboard.c
-	$(CC) $(CFLAGS) $(CPPFLAGS) -c ../src/setup/keyboard.c -o keyboard.o
+	$(CC) $(CFLAGS)  $(CPPFLAGS) -c ../src/setup/keyboard.c -o keyboard.o
 
 mainmenu.o: ../src/setup/mainmenu.c
-	$(CC) $(CFLAGS) $(CPPFLAGS) -c ../src/setup/mainmenu.c -o mainmenu.o
+	$(CC) $(CFLAGS)  $(CPPFLAGS) -c ../src/setup/mainmenu.c -o mainmenu.o
 
 mode.o: ../src/setup/mode.c
-	$(CC) $(CFLAGS) $(CPPFLAGS) -c ../src/setup/mode.c -o mode.o
+	$(CC) $(CFLAGS)  $(CPPFLAGS) -c ../src/setup/mode.c -o mode.o
 
 mouse.o: ../src/setup/mouse.c
-	$(CC) $(CFLAGS) $(CPPFLAGS) -c ../src/setup/mouse.c -o mouse.o
+	$(CC) $(CFLAGS)  $(CPPFLAGS) -c ../src/setup/mouse.c -o mouse.o
 
 multiplayer.o: ../src/setup/multiplayer.c
-	$(CC) $(CFLAGS) $(CPPFLAGS) -c ../src/setup/multiplayer.c -o multiplayer.o
+	$(CC) $(CFLAGS)  $(CPPFLAGS) -c ../src/setup/multiplayer.c -o multiplayer.o
 
 setup_icon.o: ../src/setup/setup_icon.c
-	$(CC) $(CFLAGS) $(CPPFLAGS) -c ../src/setup/setup_icon.c -o setup_icon.o
+	$(CC) $(CFLAGS)  $(CPPFLAGS) -c ../src/setup/setup_icon.c -o setup_icon.o
 
 sound.o: ../src/setup/sound.c
-	$(CC) $(CFLAGS) $(CPPFLAGS) -c ../src/setup/sound.c -o sound.o
+	$(CC) $(CFLAGS)  $(CPPFLAGS) -c ../src/setup/sound.c -o sound.o
 
 txt_joyaxis.o: ../src/setup/txt_joyaxis.c
-	$(CC) $(CFLAGS) $(CPPFLAGS) -c ../src/setup/txt_joyaxis.c -o txt_joyaxis.o
+	$(CC) $(CFLAGS)  $(CPPFLAGS) -c ../src/setup/txt_joyaxis.c -o txt_joyaxis.o
 
 txt_joybinput.o: ../src/setup/txt_joybinput.c
-	$(CC) $(CFLAGS) $(CPPFLAGS) -c ../src/setup/txt_joybinput.c -o txt_joybinput.o
+	$(CC) $(CFLAGS)  $(CPPFLAGS) -c ../src/setup/txt_joybinput.c -o txt_joybinput.o
 
 txt_keyinput.o: ../src/setup/txt_keyinput.c
-	$(CC) $(CFLAGS) $(CPPFLAGS) -c ../src/setup/txt_keyinput.c -o txt_keyinput.o
+	$(CC) $(CFLAGS)  $(CPPFLAGS) -c ../src/setup/txt_keyinput.c -o txt_keyinput.o
 
 txt_mouseinput.o: ../src/setup/txt_mouseinput.c
-	$(CC) $(CFLAGS) $(CPPFLAGS) -c ../src/setup/txt_mouseinput.c -o txt_mouseinput.o
+	$(CC) $(CFLAGS)  $(CPPFLAGS) -c ../src/setup/txt_mouseinput.c -o txt_mouseinput.o
 
 dbopl.o: ../opl/dbopl.c
-	$(CC) $(CFLAGS) $(CPPFLAGS) -c ../opl/dbopl.c -o dbopl.o
+	$(CC) $(CFLAGS)  $(CPPFLAGS) -c ../opl/dbopl.c -o dbopl.o
 
 ioperm_sys.o: ../opl/ioperm_sys.c
-	$(CC) $(CFLAGS) $(CPPFLAGS) -c ../opl/ioperm_sys.c -o ioperm_sys.o
+	$(CC) $(CFLAGS)  $(CPPFLAGS) -c ../opl/ioperm_sys.c -o ioperm_sys.o
 
 opl3.o: ../opl/opl3.c
-	$(CC) $(CFLAGS) $(CPPFLAGS) -c ../opl/opl3.c -o opl3.o
+	$(CC) $(CFLAGS)  $(CPPFLAGS) -c ../opl/opl3.c -o opl3.o
 
 opl.o: ../opl/opl.c
-	$(CC) $(CFLAGS) $(CPPFLAGS) -c ../opl/opl.c -o opl.o
+	$(CC) $(CFLAGS)  $(CPPFLAGS) -c ../opl/opl.c -o opl.o
 
 opl_linux.o: ../opl/opl_linux.c
-	$(CC) $(CFLAGS) $(CPPFLAGS) -c ../opl/opl_linux.c -o opl_linux.o
+	$(CC) $(CFLAGS)  $(CPPFLAGS) -c ../opl/opl_linux.c -o opl_linux.o
 
 opl_obsd.o: ../opl/opl_obsd.c
-	$(CC) $(CFLAGS) $(CPPFLAGS) -c ../opl/opl_obsd.c -o opl_obsd.o
+	$(CC) $(CFLAGS)  $(CPPFLAGS) -c ../opl/opl_obsd.c -o opl_obsd.o
 
 opl_queue.o: ../opl/opl_queue.c
-	$(CC) $(CFLAGS) $(CPPFLAGS) -c ../opl/opl_queue.c -o opl_queue.o
+	$(CC) $(CFLAGS)  $(CPPFLAGS) -c ../opl/opl_queue.c -o opl_queue.o
 
 opl_sdl.o: ../opl/opl_sdl.c
-	$(CC) $(CFLAGS) $(CPPFLAGS) -c ../opl/opl_sdl.c -o opl_sdl.o
+	$(CC) $(CFLAGS)  $(CPPFLAGS) -c ../opl/opl_sdl.c -o opl_sdl.o
 
 opl_timer.o: ../opl/opl_timer.c
-	$(CC) $(CFLAGS) $(CPPFLAGS) -c ../opl/opl_timer.c -o opl_timer.o
+	$(CC) $(CFLAGS)  $(CPPFLAGS) -c ../opl/opl_timer.c -o opl_timer.o
 
 opl_win32.o: ../opl/opl_win32.c
-	$(CC) $(CFLAGS) $(CPPFLAGS) -c ../opl/opl_win32.c -o opl_win32.o
+	$(CC) $(CFLAGS)  $(CPPFLAGS) -c ../opl/opl_win32.c -o opl_win32.o
+
+heretic/am_map.o: ../src/heretic/am_map.c
+	$(CC) $(CFLAGS) -I../src/heretic $(CPPFLAGS) -c ../src/heretic/am_map.c -o heretic/am_map.o
+
+heretic/ct_chat.o: ../src/heretic/ct_chat.c
+	$(CC) $(CFLAGS) -I../src/heretic $(CPPFLAGS) -c ../src/heretic/ct_chat.c -o heretic/ct_chat.o
+
+heretic/d_main.o: ../src/heretic/d_main.c
+	$(CC) $(CFLAGS) -I../src/heretic $(CPPFLAGS) -c ../src/heretic/d_main.c -o heretic/d_main.o
+
+heretic/d_net.o: ../src/heretic/d_net.c
+	$(CC) $(CFLAGS) -I../src/heretic $(CPPFLAGS) -c ../src/heretic/d_net.c -o heretic/d_net.o
+
+heretic/f_finale.o: ../src/heretic/f_finale.c
+	$(CC) $(CFLAGS) -I../src/heretic $(CPPFLAGS) -c ../src/heretic/f_finale.c -o heretic/f_finale.o
+
+heretic/g_game.o: ../src/heretic/g_game.c
+	$(CC) $(CFLAGS) -I../src/heretic $(CPPFLAGS) -c ../src/heretic/g_game.c -o heretic/g_game.o
+
+heretic/heretic_icon.o: ../src/heretic/heretic_icon.c
+	$(CC) $(CFLAGS) -I../src/heretic $(CPPFLAGS) -c ../src/heretic/heretic_icon.c -o heretic/heretic_icon.o
+
+heretic/info.o: ../src/heretic/info.c
+	$(CC) $(CFLAGS) -I../src/heretic $(CPPFLAGS) -c ../src/heretic/info.c -o heretic/info.o
+
+heretic/in_lude.o: ../src/heretic/in_lude.c
+	$(CC) $(CFLAGS) -I../src/heretic $(CPPFLAGS) -c ../src/heretic/in_lude.c -o heretic/in_lude.o
+
+heretic/mn_menu.o: ../src/heretic/mn_menu.c
+	$(CC) $(CFLAGS) -I../src/heretic $(CPPFLAGS) -c ../src/heretic/mn_menu.c -o heretic/mn_menu.o
+
+heretic/m_random.o: ../src/heretic/m_random.c
+	$(CC) $(CFLAGS) -I../src/heretic $(CPPFLAGS) -c ../src/heretic/m_random.c -o heretic/m_random.o
+
+heretic/p_ceilng.o: ../src/heretic/p_ceilng.c
+	$(CC) $(CFLAGS) -I../src/heretic $(CPPFLAGS) -c ../src/heretic/p_ceilng.c -o heretic/p_ceilng.o
+
+heretic/p_doors.o: ../src/heretic/p_doors.c
+	$(CC) $(CFLAGS) -I../src/heretic $(CPPFLAGS) -c ../src/heretic/p_doors.c -o heretic/p_doors.o
+
+heretic/p_enemy.o: ../src/heretic/p_enemy.c
+	$(CC) $(CFLAGS) -I../src/heretic $(CPPFLAGS) -c ../src/heretic/p_enemy.c -o heretic/p_enemy.o
+
+heretic/p_floor.o: ../src/heretic/p_floor.c
+	$(CC) $(CFLAGS) -I../src/heretic $(CPPFLAGS) -c ../src/heretic/p_floor.c -o heretic/p_floor.o
+
+heretic/p_inter.o: ../src/heretic/p_inter.c
+	$(CC) $(CFLAGS) -I../src/heretic $(CPPFLAGS) -c ../src/heretic/p_inter.c -o heretic/p_inter.o
+
+heretic/p_lights.o: ../src/heretic/p_lights.c
+	$(CC) $(CFLAGS) -I../src/heretic $(CPPFLAGS) -c ../src/heretic/p_lights.c -o heretic/p_lights.o
+
+heretic/p_map.o: ../src/heretic/p_map.c
+	$(CC) $(CFLAGS) -I../src/heretic $(CPPFLAGS) -c ../src/heretic/p_map.c -o heretic/p_map.o
+
+heretic/p_maputl.o: ../src/heretic/p_maputl.c
+	$(CC) $(CFLAGS) -I../src/heretic $(CPPFLAGS) -c ../src/heretic/p_maputl.c -o heretic/p_maputl.o
+
+heretic/p_mobj.o: ../src/heretic/p_mobj.c
+	$(CC) $(CFLAGS) -I../src/heretic $(CPPFLAGS) -c ../src/heretic/p_mobj.c -o heretic/p_mobj.o
+
+heretic/p_plats.o: ../src/heretic/p_plats.c
+	$(CC) $(CFLAGS) -I../src/heretic $(CPPFLAGS) -c ../src/heretic/p_plats.c -o heretic/p_plats.o
+
+heretic/p_pspr.o: ../src/heretic/p_pspr.c
+	$(CC) $(CFLAGS) -I../src/heretic $(CPPFLAGS) -c ../src/heretic/p_pspr.c -o heretic/p_pspr.o
+
+heretic/p_saveg.o: ../src/heretic/p_saveg.c
+	$(CC) $(CFLAGS) -I../src/heretic $(CPPFLAGS) -c ../src/heretic/p_saveg.c -o heretic/p_saveg.o
+
+heretic/p_setup.o: ../src/heretic/p_setup.c
+	$(CC) $(CFLAGS) -I../src/heretic $(CPPFLAGS) -c ../src/heretic/p_setup.c -o heretic/p_setup.o
+
+heretic/p_sight.o: ../src/heretic/p_sight.c
+	$(CC) $(CFLAGS) -I../src/heretic $(CPPFLAGS) -c ../src/heretic/p_sight.c -o heretic/p_sight.o
+
+heretic/p_spec.o: ../src/heretic/p_spec.c
+	$(CC) $(CFLAGS) -I../src/heretic $(CPPFLAGS) -c ../src/heretic/p_spec.c -o heretic/p_spec.o
+
+heretic/p_switch.o: ../src/heretic/p_switch.c
+	$(CC) $(CFLAGS) -I../src/heretic $(CPPFLAGS) -c ../src/heretic/p_switch.c -o heretic/p_switch.o
+
+heretic/p_telept.o: ../src/heretic/p_telept.c
+	$(CC) $(CFLAGS) -I../src/heretic $(CPPFLAGS) -c ../src/heretic/p_telept.c -o heretic/p_telept.o
+
+heretic/p_tick.o: ../src/heretic/p_tick.c
+	$(CC) $(CFLAGS) -I../src/heretic $(CPPFLAGS) -c ../src/heretic/p_tick.c -o heretic/p_tick.o
+
+heretic/p_user.o: ../src/heretic/p_user.c
+	$(CC) $(CFLAGS) -I../src/heretic $(CPPFLAGS) -c ../src/heretic/p_user.c -o heretic/p_user.o
+
+heretic/r_bsp.o: ../src/heretic/r_bsp.c
+	$(CC) $(CFLAGS) -I../src/heretic $(CPPFLAGS) -c ../src/heretic/r_bsp.c -o heretic/r_bsp.o
+
+heretic/r_data.o: ../src/heretic/r_data.c
+	$(CC) $(CFLAGS) -I../src/heretic $(CPPFLAGS) -c ../src/heretic/r_data.c -o heretic/r_data.o
+
+heretic/r_draw.o: ../src/heretic/r_draw.c
+	$(CC) $(CFLAGS) -I../src/heretic $(CPPFLAGS) -c ../src/heretic/r_draw.c -o heretic/r_draw.o
+
+heretic/r_main.o: ../src/heretic/r_main.c
+	$(CC) $(CFLAGS) -I../src/heretic $(CPPFLAGS) -c ../src/heretic/r_main.c -o heretic/r_main.o
+
+heretic/r_plane.o: ../src/heretic/r_plane.c
+	$(CC) $(CFLAGS) -I../src/heretic $(CPPFLAGS) -c ../src/heretic/r_plane.c -o heretic/r_plane.o
+
+heretic/r_segs.o: ../src/heretic/r_segs.c
+	$(CC) $(CFLAGS) -I../src/heretic $(CPPFLAGS) -c ../src/heretic/r_segs.c -o heretic/r_segs.o
+
+heretic/r_things.o: ../src/heretic/r_things.c
+	$(CC) $(CFLAGS) -I../src/heretic $(CPPFLAGS) -c ../src/heretic/r_things.c -o heretic/r_things.o
+
+heretic/sb_bar.o: ../src/heretic/sb_bar.c
+	$(CC) $(CFLAGS) -I../src/heretic $(CPPFLAGS) -c ../src/heretic/sb_bar.c -o heretic/sb_bar.o
+
+heretic/sounds.o: ../src/heretic/sounds.c
+	$(CC) $(CFLAGS) -I../src/heretic $(CPPFLAGS) -c ../src/heretic/sounds.c -o heretic/sounds.o
+
+heretic/s_sound.o: ../src/heretic/s_sound.c
+	$(CC) $(CFLAGS) -I../src/heretic $(CPPFLAGS) -c ../src/heretic/s_sound.c -o heretic/s_sound.o
+
+heretic/deh_ammo.o: ../src/heretic/deh_ammo.c
+	$(CC) $(CFLAGS) -I../src/heretic $(CPPFLAGS) -c ../src/heretic/deh_ammo.c -o heretic/deh_ammo.o
+
+heretic/deh_frame.o: ../src/heretic/deh_frame.c
+	$(CC) $(CFLAGS) -I../src/heretic $(CPPFLAGS) -c ../src/heretic/deh_frame.c -o heretic/deh_frame.o
+
+heretic/deh_htext.o: ../src/heretic/deh_htext.c
+	$(CC) $(CFLAGS) -I../src/heretic $(CPPFLAGS) -c ../src/heretic/deh_htext.c -o heretic/deh_htext.o
+
+heretic/deh_htic.o: ../src/heretic/deh_htic.c
+	$(CC) $(CFLAGS) -I../src/heretic $(CPPFLAGS) -c ../src/heretic/deh_htic.c -o heretic/deh_htic.o
+
+heretic/deh_sound.o: ../src/heretic/deh_sound.c
+	$(CC) $(CFLAGS) -I../src/heretic $(CPPFLAGS) -c ../src/heretic/deh_sound.c -o heretic/deh_sound.o
+
+heretic/deh_thing.o: ../src/heretic/deh_thing.c
+	$(CC) $(CFLAGS) -I../src/heretic $(CPPFLAGS) -c ../src/heretic/deh_thing.c -o heretic/deh_thing.o
+
+heretic/deh_weapon.o: ../src/heretic/deh_weapon.c
+	$(CC) $(CFLAGS) -I../src/heretic $(CPPFLAGS) -c ../src/heretic/deh_weapon.c -o heretic/deh_weapon.o
+
+hexen/a_action.o: ../src/hexen/a_action.c
+	$(CC) $(CFLAGS) -I../src/hexen $(CPPFLAGS) -c ../src/hexen/a_action.c -o hexen/a_action.o
+
+hexen/am_map.o: ../src/hexen/am_map.c
+	$(CC) $(CFLAGS) -I../src/hexen $(CPPFLAGS) -c ../src/hexen/am_map.c -o hexen/am_map.o
+
+hexen/ct_chat.o: ../src/hexen/ct_chat.c
+	$(CC) $(CFLAGS) -I../src/hexen $(CPPFLAGS) -c ../src/hexen/ct_chat.c -o hexen/ct_chat.o
+
+hexen/d_net.o: ../src/hexen/d_net.c
+	$(CC) $(CFLAGS) -I../src/hexen $(CPPFLAGS) -c ../src/hexen/d_net.c -o hexen/d_net.o
+
+hexen/f_finale.o: ../src/hexen/f_finale.c
+	$(CC) $(CFLAGS) -I../src/hexen $(CPPFLAGS) -c ../src/hexen/f_finale.c -o hexen/f_finale.o
+
+hexen/g_game.o: ../src/hexen/g_game.c
+	$(CC) $(CFLAGS) -I../src/hexen $(CPPFLAGS) -c ../src/hexen/g_game.c -o hexen/g_game.o
+
+hexen/h2_main.o: ../src/hexen/h2_main.c
+	$(CC) $(CFLAGS) -I../src/hexen $(CPPFLAGS) -c ../src/hexen/h2_main.c -o hexen/h2_main.o
+
+hexen/hexen_icon.o: ../src/hexen/hexen_icon.c
+	$(CC) $(CFLAGS) -I../src/hexen $(CPPFLAGS) -c ../src/hexen/hexen_icon.c -o hexen/hexen_icon.o
+
+hexen/info.o: ../src/hexen/info.c
+	$(CC) $(CFLAGS) -I../src/hexen $(CPPFLAGS) -c ../src/hexen/info.c -o hexen/info.o
+
+hexen/in_lude.o: ../src/hexen/in_lude.c
+	$(CC) $(CFLAGS) -I../src/hexen $(CPPFLAGS) -c ../src/hexen/in_lude.c -o hexen/in_lude.o
+
+hexen/mn_menu.o: ../src/hexen/mn_menu.c
+	$(CC) $(CFLAGS) -I../src/hexen $(CPPFLAGS) -c ../src/hexen/mn_menu.c -o hexen/mn_menu.o
+
+hexen/m_random.o: ../src/hexen/m_random.c
+	$(CC) $(CFLAGS) -I../src/hexen $(CPPFLAGS) -c ../src/hexen/m_random.c -o hexen/m_random.o
+
+hexen/p_acs.o: ../src/hexen/p_acs.c
+	$(CC) $(CFLAGS) -I../src/hexen $(CPPFLAGS) -c ../src/hexen/p_acs.c -o hexen/p_acs.o
+
+hexen/p_anim.o: ../src/hexen/p_anim.c
+	$(CC) $(CFLAGS) -I../src/hexen $(CPPFLAGS) -c ../src/hexen/p_anim.c -o hexen/p_anim.o
+
+hexen/p_ceilng.o: ../src/hexen/p_ceilng.c
+	$(CC) $(CFLAGS) -I../src/hexen $(CPPFLAGS) -c ../src/hexen/p_ceilng.c -o hexen/p_ceilng.o
+
+hexen/p_doors.o: ../src/hexen/p_doors.c
+	$(CC) $(CFLAGS) -I../src/hexen $(CPPFLAGS) -c ../src/hexen/p_doors.c -o hexen/p_doors.o
+
+hexen/p_enemy.o: ../src/hexen/p_enemy.c
+	$(CC) $(CFLAGS) -I../src/hexen $(CPPFLAGS) -c ../src/hexen/p_enemy.c -o hexen/p_enemy.o
+
+hexen/p_floor.o: ../src/hexen/p_floor.c
+	$(CC) $(CFLAGS) -I../src/hexen $(CPPFLAGS) -c ../src/hexen/p_floor.c -o hexen/p_floor.o
+
+hexen/p_inter.o: ../src/hexen/p_inter.c
+	$(CC) $(CFLAGS) -I../src/hexen $(CPPFLAGS) -c ../src/hexen/p_inter.c -o hexen/p_inter.o
+
+hexen/p_lights.o: ../src/hexen/p_lights.c
+	$(CC) $(CFLAGS) -I../src/hexen $(CPPFLAGS) -c ../src/hexen/p_lights.c -o hexen/p_lights.o
+
+hexen/p_map.o: ../src/hexen/p_map.c
+	$(CC) $(CFLAGS) -I../src/hexen $(CPPFLAGS) -c ../src/hexen/p_map.c -o hexen/p_map.o
+
+hexen/p_maputl.o: ../src/hexen/p_maputl.c
+	$(CC) $(CFLAGS) -I../src/hexen $(CPPFLAGS) -c ../src/hexen/p_maputl.c -o hexen/p_maputl.o
+
+hexen/p_mobj.o: ../src/hexen/p_mobj.c
+	$(CC) $(CFLAGS) -I../src/hexen $(CPPFLAGS) -c ../src/hexen/p_mobj.c -o hexen/p_mobj.o
+
+hexen/po_man.o: ../src/hexen/po_man.c
+	$(CC) $(CFLAGS) -I../src/hexen $(CPPFLAGS) -c ../src/hexen/po_man.c -o hexen/po_man.o
+
+hexen/p_plats.o: ../src/hexen/p_plats.c
+	$(CC) $(CFLAGS) -I../src/hexen $(CPPFLAGS) -c ../src/hexen/p_plats.c -o hexen/p_plats.o
+
+hexen/p_pspr.o: ../src/hexen/p_pspr.c
+	$(CC) $(CFLAGS) -I../src/hexen $(CPPFLAGS) -c ../src/hexen/p_pspr.c -o hexen/p_pspr.o
+
+hexen/p_setup.o: ../src/hexen/p_setup.c
+	$(CC) $(CFLAGS) -I../src/hexen $(CPPFLAGS) -c ../src/hexen/p_setup.c -o hexen/p_setup.o
+
+hexen/p_sight.o: ../src/hexen/p_sight.c
+	$(CC) $(CFLAGS) -I../src/hexen $(CPPFLAGS) -c ../src/hexen/p_sight.c -o hexen/p_sight.o
+
+hexen/p_spec.o: ../src/hexen/p_spec.c
+	$(CC) $(CFLAGS) -I../src/hexen $(CPPFLAGS) -c ../src/hexen/p_spec.c -o hexen/p_spec.o
+
+hexen/p_switch.o: ../src/hexen/p_switch.c
+	$(CC) $(CFLAGS) -I../src/hexen $(CPPFLAGS) -c ../src/hexen/p_switch.c -o hexen/p_switch.o
+
+hexen/p_telept.o: ../src/hexen/p_telept.c
+	$(CC) $(CFLAGS) -I../src/hexen $(CPPFLAGS) -c ../src/hexen/p_telept.c -o hexen/p_telept.o
+
+hexen/p_things.o: ../src/hexen/p_things.c
+	$(CC) $(CFLAGS) -I../src/hexen $(CPPFLAGS) -c ../src/hexen/p_things.c -o hexen/p_things.o
+
+hexen/p_tick.o: ../src/hexen/p_tick.c
+	$(CC) $(CFLAGS) -I../src/hexen $(CPPFLAGS) -c ../src/hexen/p_tick.c -o hexen/p_tick.o
+
+hexen/p_user.o: ../src/hexen/p_user.c
+	$(CC) $(CFLAGS) -I../src/hexen $(CPPFLAGS) -c ../src/hexen/p_user.c -o hexen/p_user.o
+
+hexen/r_bsp.o: ../src/hexen/r_bsp.c
+	$(CC) $(CFLAGS) -I../src/hexen $(CPPFLAGS) -c ../src/hexen/r_bsp.c -o hexen/r_bsp.o
+
+hexen/r_data.o: ../src/hexen/r_data.c
+	$(CC) $(CFLAGS) -I../src/hexen $(CPPFLAGS) -c ../src/hexen/r_data.c -o hexen/r_data.o
+
+hexen/r_draw.o: ../src/hexen/r_draw.c
+	$(CC) $(CFLAGS) -I../src/hexen $(CPPFLAGS) -c ../src/hexen/r_draw.c -o hexen/r_draw.o
+
+hexen/r_main.o: ../src/hexen/r_main.c
+	$(CC) $(CFLAGS) -I../src/hexen $(CPPFLAGS) -c ../src/hexen/r_main.c -o hexen/r_main.o
+
+hexen/r_plane.o: ../src/hexen/r_plane.c
+	$(CC) $(CFLAGS) -I../src/hexen $(CPPFLAGS) -c ../src/hexen/r_plane.c -o hexen/r_plane.o
+
+hexen/r_segs.o: ../src/hexen/r_segs.c
+	$(CC) $(CFLAGS) -I../src/hexen $(CPPFLAGS) -c ../src/hexen/r_segs.c -o hexen/r_segs.o
+
+hexen/r_things.o: ../src/hexen/r_things.c
+	$(CC) $(CFLAGS) -I../src/hexen $(CPPFLAGS) -c ../src/hexen/r_things.c -o hexen/r_things.o
+
+hexen/sb_bar.o: ../src/hexen/sb_bar.c
+	$(CC) $(CFLAGS) -I../src/hexen $(CPPFLAGS) -c ../src/hexen/sb_bar.c -o hexen/sb_bar.o
+
+hexen/sc_man.o: ../src/hexen/sc_man.c
+	$(CC) $(CFLAGS) -I../src/hexen $(CPPFLAGS) -c ../src/hexen/sc_man.c -o hexen/sc_man.o
+
+hexen/sn_sonix.o: ../src/hexen/sn_sonix.c
+	$(CC) $(CFLAGS) -I../src/hexen $(CPPFLAGS) -c ../src/hexen/sn_sonix.c -o hexen/sn_sonix.o
+
+hexen/sounds.o: ../src/hexen/sounds.c
+	$(CC) $(CFLAGS) -I../src/hexen $(CPPFLAGS) -c ../src/hexen/sounds.c -o hexen/sounds.o
+
+hexen/s_sound.o: ../src/hexen/s_sound.c
+	$(CC) $(CFLAGS) -I../src/hexen $(CPPFLAGS) -c ../src/hexen/s_sound.c -o hexen/s_sound.o
+
+hexen/st_start.o: ../src/hexen/st_start.c
+	$(CC) $(CFLAGS) -I../src/hexen $(CPPFLAGS) -c ../src/hexen/st_start.c -o hexen/st_start.o
+
+hexen/sv_save.o: ../src/hexen/sv_save.c
+	$(CC) $(CFLAGS) -I../src/hexen $(CPPFLAGS) -c ../src/hexen/sv_save.c -o hexen/sv_save.o
 
 compat.o: compat.c
 	$(CC) $(CFLAGS) $(CPPFLAGS) -c compat.c -o compat.o

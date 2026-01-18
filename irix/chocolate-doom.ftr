@@ -1,0 +1,8 @@
+TYPE ChocolateDoomExecutable
+    MATCH      tag == 0x444F4F4D;
+    LEGEND     ChocolateDoom
+    SUPERTYPE  Executable
+    CMD OPEN   $LEADER
+    ICON       {
+        include("iconlib/chocolate-doom.fti");
+    }
