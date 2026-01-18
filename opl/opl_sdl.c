@@ -179,32 +179,33 @@ static void FillBuffer(uint8_t *buffer, unsigned int nsamples)
 
 #ifdef USE_DBOPL
     {
-        // DBOPL outputs 32-bit samples, we need to convert to 16-bit stereo
+        // DBOPL outputs 32-bit samples, we need to convert to 16-bit mono
         Bit16s *out_buf = (Bit16s *) mix_buffer;
-        Bit32s *temp_buf = (Bit32s *)(mix_buffer + mixing_freq * 4);
+        Bit32s *temp_buf = (Bit32s *)(mix_buffer + mixing_freq * 2);
         unsigned int i;
 
         memset(temp_buf, 0, nsamples * 4);  // 4 bytes per mono sample (32-bit)
         Chip__GenerateBlock2(&opl_chip, nsamples, temp_buf);
 
-        // Convert 32-bit mono to 16-bit stereo
+        // Convert 32-bit mono to 16-bit mono
         for (i = 0; i < nsamples; i++)
         {
             Bit32s sample = temp_buf[i];
             // Clip to 16-bit range
             if (sample > 32767) sample = 32767;
             else if (sample < -32768) sample = -32768;
-            out_buf[i * 2] = (Bit16s)sample;      // Left
-            out_buf[i * 2 + 1] = (Bit16s)sample;  // Right (mono duplication)
+            out_buf[i] = (Bit16s)sample;
         }
     }
+    SDL_MixAudioFormat(buffer, mix_buffer, AUDIO_S16SYS, nsamples * 2,
+                       SDL_MIX_MAXVOLUME);
 #else
     // OPL output is generated into temporary buffer and then mixed
     // (to avoid overflows etc.)
     OPL3_GenerateStream(&opl_chip, (Bit16s *) mix_buffer, nsamples);
-#endif
     SDL_MixAudioFormat(buffer, mix_buffer, AUDIO_S16SYS, nsamples * 4,
                        SDL_MIX_MAXVOLUME);
+#endif
 }
 
 // Callback function to fill a new sound buffer:
@@ -331,7 +332,12 @@ static int OPL_SDL_Init(unsigned int port_base)
             return 0;
         }
 
+        // For DBOPL, use mono output at lower sample rate for better performance
+#ifdef USE_DBOPL
+        if (Mix_OpenAudioDevice(22050, AUDIO_S16SYS, 1, GetSliceSize(), NULL, SDL_AUDIO_ALLOW_FREQUENCY_CHANGE) < 0)
+#else
         if (Mix_OpenAudioDevice(opl_sample_rate, AUDIO_S16SYS, 2, GetSliceSize(), NULL, SDL_AUDIO_ALLOW_FREQUENCY_CHANGE) < 0)
+#endif
         {
             fprintf(stderr, "Error initialising SDL_mixer: %s\n", Mix_GetError());
 
@@ -362,25 +368,37 @@ static int OPL_SDL_Init(unsigned int port_base)
     // Get the mixer frequency, format and number of channels.
 
     Mix_QuerySpec(&mixing_freq, &mixing_format, &mixing_channels);
-    printf("OPL_SDL_Init: Configured for %u Hz, got %d Hz\n", opl_sample_rate, mixing_freq);
+    printf("OPL_SDL_Init: Configured for %u Hz, got %d Hz, %d channels\n",
+           opl_sample_rate, mixing_freq, mixing_channels);
 
-    // Only supports AUDIO_S16SYS
-
+    // Check format requirements
+#ifdef USE_DBOPL
+    // DBOPL: mono output is fine, SDL will upmix
+    if (mixing_format != AUDIO_S16SYS || (mixing_channels != 1 && mixing_channels != 2))
+#else
+    // OPL3: requires stereo
     if (mixing_format != AUDIO_S16SYS || mixing_channels != 2)
+#endif
     {
-        fprintf(stderr, 
-                "OPL_SDL only supports native signed 16-bit LSB, "
-                "stereo format!\n");
+        fprintf(stderr,
+                "OPL_SDL: Unsupported audio format (need AUDIO_S16SYS, %s)\n",
+#ifdef USE_DBOPL
+                "mono or stereo"
+#else
+                "stereo"
+#endif
+                );
 
         OPL_SDL_Shutdown();
         return 0;
     }
 
-    // Mix buffer: four bytes per sample (16 bits * 2 channels):
-    // For DBOPL we need extra space for 32-bit temp buffer
+    // Mix buffer allocation
 #ifdef USE_DBOPL
-    mix_buffer = malloc(mixing_freq * 4 + mixing_freq * 8);
+    // DBOPL: 2 bytes per sample (16-bit mono) + extra space for 32-bit temp buffer
+    mix_buffer = malloc(mixing_freq * 2 + mixing_freq * 4);
 #else
+    // OPL3: 4 bytes per sample (16-bit stereo)
     mix_buffer = malloc(mixing_freq * 4);
 #endif
 
