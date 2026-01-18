@@ -183,6 +183,7 @@ SETUP_OBJS = \
 	txt_mouseinput.o \
 
 OPL_OBJS = \
+	dbopl.o \
 	ioperm_sys.o \
 	opl3.o \
 	opl.o \
@@ -693,6 +694,9 @@ txt_keyinput.o: ../src/setup/txt_keyinput.c
 
 txt_mouseinput.o: ../src/setup/txt_mouseinput.c
 	$(CC) $(CFLAGS) $(CPPFLAGS) -c ../src/setup/txt_mouseinput.c -o txt_mouseinput.o
+
+dbopl.o: ../opl/dbopl.c
+	$(CC) $(CFLAGS) $(CPPFLAGS) -c ../opl/dbopl.c -o dbopl.o
 
 ioperm_sys.o: ../opl/ioperm_sys.c
 	$(CC) $(CFLAGS) $(CPPFLAGS) -c ../opl/ioperm_sys.c -o ioperm_sys.o

@@ -28,7 +28,11 @@
 #include "SDL_mixer.h"
 #endif  // DISABLE_SDL2MIXER
 
+#ifdef USE_DBOPL
+#include "dbopl.h"
+#else
 #include "opl3.h"
+#endif
 
 #include "opl.h"
 #include "opl_internal.h"
@@ -77,7 +81,11 @@ static uint64_t pause_offset;
 
 // OPL software emulator structure.
 
+#ifdef USE_DBOPL
+static Chip opl_chip;
+#else
 static opl3_chip opl_chip;
+#endif
 static int opl_opl3mode;
 
 // Temporary mixing buffer used by the mixing callback.
@@ -169,9 +177,32 @@ static void FillBuffer(uint8_t *buffer, unsigned int nsamples)
     // SDL mix buffer.
     assert(nsamples < mixing_freq);
 
+#ifdef USE_DBOPL
+    {
+        // DBOPL outputs 32-bit samples, we need to convert to 16-bit stereo
+        Bit16s *out_buf = (Bit16s *) mix_buffer;
+        Bit32s *temp_buf = (Bit32s *)(mix_buffer + mixing_freq * 4);
+        unsigned int i;
+
+        memset(temp_buf, 0, nsamples * 4);  // 4 bytes per mono sample (32-bit)
+        Chip__GenerateBlock2(&opl_chip, nsamples, temp_buf);
+
+        // Convert 32-bit mono to 16-bit stereo
+        for (i = 0; i < nsamples; i++)
+        {
+            Bit32s sample = temp_buf[i];
+            // Clip to 16-bit range
+            if (sample > 32767) sample = 32767;
+            else if (sample < -32768) sample = -32768;
+            out_buf[i * 2] = (Bit16s)sample;      // Left
+            out_buf[i * 2 + 1] = (Bit16s)sample;  // Right (mono duplication)
+        }
+    }
+#else
     // OPL output is generated into temporary buffer and then mixed
     // (to avoid overflows etc.)
     OPL3_GenerateStream(&opl_chip, (Bit16s *) mix_buffer, nsamples);
+#endif
     SDL_MixAudioFormat(buffer, mix_buffer, AUDIO_S16SYS, nsamples * 4,
                        SDL_MIX_MAXVOLUME);
 }
@@ -346,11 +377,22 @@ static int OPL_SDL_Init(unsigned int port_base)
     }
 
     // Mix buffer: four bytes per sample (16 bits * 2 channels):
+    // For DBOPL we need extra space for 32-bit temp buffer
+#ifdef USE_DBOPL
+    mix_buffer = malloc(mixing_freq * 4 + mixing_freq * 8);
+#else
     mix_buffer = malloc(mixing_freq * 4);
+#endif
 
     // Create the emulator structure:
 
+#ifdef USE_DBOPL
+    DBOPL_InitTables();
+    Chip__Chip(&opl_chip);
+    Chip__Setup(&opl_chip, mixing_freq);
+#else
     OPL3_Reset(&opl_chip, mixing_freq);
+#endif
     opl_opl3mode = 0;
 
     callback_mutex = SDL_CreateMutex();
@@ -442,9 +484,19 @@ static void WriteRegister(unsigned int reg_num, unsigned int value)
 
         case OPL_REG_NEW:
             opl_opl3mode = value & 0x01;
+#ifdef USE_DBOPL
+            Chip__WriteReg(&opl_chip, reg_num, value);
+#else
+            OPL3_WriteRegBuffered(&opl_chip, reg_num, value);
+#endif
+            break;
 
         default:
+#ifdef USE_DBOPL
+            Chip__WriteReg(&opl_chip, reg_num, value);
+#else
             OPL3_WriteRegBuffered(&opl_chip, reg_num, value);
+#endif
             break;
     }
 }
