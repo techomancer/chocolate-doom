@@ -221,6 +221,7 @@ static int PCSound_SDL_Init(pcsound_callback_func callback_func)
     // Get the mixer frequency, format and number of channels.
 
     Mix_QuerySpec(&mixing_freq, &mixing_format, &mixing_channels);
+    printf("PCSound_SDL_Init: Configured for %d Hz, got %d Hz\n", pcsound_sample_rate, mixing_freq);
 
     // Only supports AUDIO_S16SYS
 

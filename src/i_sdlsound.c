@@ -1087,6 +1087,7 @@ static boolean I_SDL_InitSound(GameMission_t mission)
     ExpandSoundData = ExpandSoundData_SDL;
 
     Mix_QuerySpec(&mixer_freq, &mixer_format, &mixer_channels);
+    printf("I_SDL_InitSound: Configured for %d Hz, got %d Hz\n", snd_samplerate, mixer_freq);
 
 #ifdef HAVE_LIBSAMPLERATE
     if (use_libsamplerate != 0)

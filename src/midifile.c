@@ -30,29 +30,19 @@
 #define TRACK_CHUNK_ID  "MTrk"
 #define MAX_BUFFER_SIZE 0x10000
 
-// haleyjd 09/09/10: packing required
-#ifdef _MSC_VER
-#pragma pack(push, 1)
-#endif
-
-typedef PACKED_STRUCT (
+typedef struct
 {
     byte chunk_id[4];
     unsigned int chunk_size;
-}) chunk_header_t;
+} chunk_header_t;
 
-typedef PACKED_STRUCT (
+typedef struct
 {
     chunk_header_t chunk_header;
     unsigned short format_type;
     unsigned short num_tracks;
     unsigned short time_division;
-}) midi_header_t;
-
-// haleyjd 09/09/10: packing off.
-#ifdef _MSC_VER
-#pragma pack(pop)
-#endif
+} midi_header_t;
 
 typedef struct
 {
@@ -415,22 +405,23 @@ static void FreeEvent(midi_event_t *event)
 
 static boolean ReadTrackHeader(midi_track_t *track, FILE *stream)
 {
-    size_t records_read;
+    byte buffer[8];
     chunk_header_t chunk_header;
 
-    records_read = fread(&chunk_header, sizeof(chunk_header_t), 1, stream);
-
-    if (records_read < 1)
+    if (fread(buffer, 1, 8, stream) < 8)
     {
         return false;
     }
+
+    memcpy(chunk_header.chunk_id, buffer, 4);
+    chunk_header.chunk_size = (buffer[4] << 24) | (buffer[5] << 16) | (buffer[6] << 8) | buffer[7];
 
     if (!CheckChunkHeader(&chunk_header, TRACK_CHUNK_ID))
     {
         return false;
     }
 
-    track->data_len = SDL_SwapBE32(chunk_header.chunk_size);
+    track->data_len = chunk_header.chunk_size;
 
     return true;
 }
@@ -531,35 +522,37 @@ static boolean ReadAllTracks(midi_file_t *file, FILE *stream)
 
 static boolean ReadFileHeader(midi_file_t *file, FILE *stream)
 {
-    size_t records_read;
-    unsigned int format_type;
+    byte buffer[14];
 
-    records_read = fread(&file->header, sizeof(midi_header_t), 1, stream);
-
-    if (records_read < 1)
+    if (fread(buffer, 1, 14, stream) < 14)
     {
         return false;
     }
 
+    memcpy(file->header.chunk_header.chunk_id, buffer, 4);
+    file->header.chunk_header.chunk_size = (buffer[4] << 24) | (buffer[5] << 16) | (buffer[6] << 8) | buffer[7];
+    file->header.format_type = (buffer[8] << 8) | buffer[9];
+    file->header.num_tracks = (buffer[10] << 8) | buffer[11];
+    file->header.time_division = (buffer[12] << 8) | buffer[13];
+
     if (!CheckChunkHeader(&file->header.chunk_header, HEADER_CHUNK_ID)
-     || SDL_SwapBE32(file->header.chunk_header.chunk_size) != 6)
+     || file->header.chunk_header.chunk_size != 6)
     {
         fprintf(stderr, "ReadFileHeader: Invalid MIDI chunk header! "
                         "chunk_size=%i\n",
-                        SDL_SwapBE32(file->header.chunk_header.chunk_size));
+                        file->header.chunk_header.chunk_size);
         return false;
     }
 
-    format_type = SDL_SwapBE16(file->header.format_type);
-    file->num_tracks = SDL_SwapBE16(file->header.num_tracks);
-
-    if ((format_type != 0 && format_type != 1)
-     || file->num_tracks < 1)
+    if ((file->header.format_type != 0 && file->header.format_type != 1)
+     || file->header.num_tracks < 1)
     {
         fprintf(stderr, "ReadFileHeader: Only type 0/1 "
                                          "MIDI files supported!\n");
         return false;
     }
+
+    file->num_tracks = file->header.num_tracks;
 
     return true;
 }
@@ -697,7 +690,7 @@ int MIDI_GetNextEvent(midi_track_iter_t *iter, midi_event_t **event)
 
 unsigned int MIDI_GetFileTimeDivision(midi_file_t *file)
 {
-    short result = SDL_SwapBE16(file->header.time_division);
+    short result = (short) file->header.time_division;
 
     // Negative time division indicates SMPTE time and must be handled
     // differently.
@@ -835,4 +828,3 @@ int main(int argc, char *argv[])
 }
 
 #endif
-

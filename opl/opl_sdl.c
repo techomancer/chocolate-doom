@@ -331,6 +331,7 @@ static int OPL_SDL_Init(unsigned int port_base)
     // Get the mixer frequency, format and number of channels.
 
     Mix_QuerySpec(&mixing_freq, &mixing_format, &mixing_channels);
+    printf("OPL_SDL_Init: Configured for %u Hz, got %d Hz\n", opl_sample_rate, mixing_freq);
 
     // Only supports AUDIO_S16SYS
 
