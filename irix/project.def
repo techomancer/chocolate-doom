@@ -1,0 +1,29 @@
+
+
+dir SRC_SETUP=../src deh_str.c d_mode.c d_iwad.c i_timer.c m_config.c m_controls.c net_io.c net_packet.c net_petname.c net_sdl.c net_query.c net_structrw.c z_native.c
+
+dir CMN=../src i_main.c i_system.c m_argv.c m_misc.c
+dir DED=../src d_dedicated.c d_iwad.c d_mode.c deh_str.c i_timer.c m_config.c net_common.c net_dedicated.c net_io.c net_packet.c net_sdl.c net_query.c net_server.c net_structrw.c z_native.c
+dir GAME=../src *.c
+    exclude deh_io.c deh_main.c deh_mapping.c deh_text.c
+    exclude i_main.c i_system.c m_argv.c m_misc.c
+    exclude d_dedicated.c z_native.c
+dir DEH=../src deh_*.c
+    exclude deh_str.c
+dir DOOM=../src/doom *.c
+dir TXT=../textscreen *.c
+dir PCSOUND=../pcsound *.c
+dir SETUP=../src/setup *.c
+dir OPL=../opl *.c
+dir HERETIC=../src/heretic *.c
+dir HEXEN=../src/hexen *.c
+dir IRIX=. *.c
+
+exe chocolate-doom DOOM CMN GAME TXT PCSOUND OPL DEH IRIX
+
+exe chocolate-hexen HEXEN CMN GAME TXT PCSOUND OPL IRIX
+
+exe chocolate-heretic HERETIC CMN GAME TXT PCSOUND OPL DEH IRIX
+
+exe chocolate-setup SETUP CMN SRC_SETUP TXT PCSOUND OPL IRIX
+
