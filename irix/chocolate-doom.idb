@@ -2,8 +2,8 @@ f 0755 root sys /usr/games/chocolate-doom/chocolate-doom usr/games/chocolate-doo
 f 0755 root sys /usr/games/chocolate-doom/chocolate-heretic usr/games/chocolate-doom/chocolate-heretic chocolate_doom.sw.base tag(0x444F4F4D)
 f 0755 root sys /usr/games/chocolate-doom/chocolate-hexen usr/games/chocolate-doom/chocolate-hexen chocolate_doom.sw.base tag(0x444F4F4D)
 f 0755 root sys /usr/games/chocolate-doom/chocolate-setup usr/games/chocolate-doom/chocolate-setup chocolate_doom.sw.base tag(0x444F4F4D)
-f 0644 root sys /usr/lib/filetype/local/chocolate-doom.ftr usr/lib/filetype/local/chocolate-doom.ftr chocolate_doom.sw.base exitop("cd /usr/lib/filetype && make") removeop("cd /usr/lib/filetype && make")
-f 0644 root sys /usr/lib/filetype/local/iconlib/chocolate-doom.fti usr/lib/filetype/local/iconlib/chocolate-doom.fti chocolate_doom.sw.base
+f 0644 root sys /usr/lib/filetype/install/chocolate-doom.ftr usr/lib/filetype/install/chocolate-doom.ftr chocolate_doom.sw.base exitop("rm -f $rbase/usr/lib/filetype/local/chocolate-doom.ftr; cd $rbase/usr/lib/filetype && make") removeop("cd $rbase/usr/lib/filetype && make")
+f 0644 root sys /usr/lib/filetype/install/iconlib/chocolate-doom.fti usr/lib/filetype/install/iconlib/chocolate-doom.fti chocolate_doom.sw.base
 f 0644 root sys /usr/games/chocolate-doom/doom.wad usr/games/chocolate-doom/doom.wad chocolate_doom.data.base
 f 0644 root sys /usr/games/chocolate-doom/doom2.wad usr/games/chocolate-doom/doom2.wad chocolate_doom.data.base
 f 0644 root sys /usr/games/chocolate-doom/tnt.wad usr/games/chocolate-doom/tnt.wad chocolate_doom.data.base
