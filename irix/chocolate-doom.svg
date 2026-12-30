@@ -1,0 +1,90 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!-- Chocolate Doom: a chocolate bar with horns, glowing eyes and fangs, half in its wrapper. Convex polygons in IRIX FTI palette colours only, for ttr/tools/svg2fti.py. -->
+<svg xmlns="http://www.w3.org/2000/svg" width="100" height="100" viewBox="0 0 100 100">
+  <title>Chocolate Doom</title>
+  <polygon points="44.74,11.09 42.73,8.88 35.22,20.49 36.05,24.52" fill="#c6c69b"/>
+  <polygon points="42.73,8.88 40.42,6.83 34.09,16.62 35.22,20.49" fill="#c6c69b"/>
+  <polygon points="40.42,6.83 37.83,5.1 32.68,13.06 34.09,16.62" fill="#c6c69b"/>
+  <polygon points="37.83,5.1 34.96,3.84 30.98,9.98 32.68,13.06" fill="#c6c69b"/>
+  <polygon points="34.96,3.84 31.8,3.2 29,7.53 30.98,9.98" fill="#c6c69b"/>
+  <polygon points="31.8,3.2 28.35,3.36 26.73,5.86 29,7.53" fill="#c6c69b"/>
+  <polygon points="28.35,3.36 24.62,4.46 24.18,5.14 26.73,5.86" fill="#c6c69b"/>
+  <polygon points="40.4,17.8 38.97,14.68 35.22,20.49 36.05,24.52" fill="#9b9b71"/>
+  <polygon points="38.97,14.68 37.26,11.72 34.09,16.62 35.22,20.49" fill="#9b9b71"/>
+  <polygon points="37.26,11.72 35.26,9.08 32.68,13.06 34.09,16.62" fill="#9b9b71"/>
+  <polygon points="35.26,9.08 32.97,6.91 30.98,9.98 32.68,13.06" fill="#9b9b71"/>
+  <polygon points="32.97,6.91 30.4,5.37 29,7.53 30.98,9.98" fill="#9b9b71"/>
+  <polygon points="30.4,5.37 27.54,4.61 26.73,5.86 29,7.53" fill="#9b9b71"/>
+  <polygon points="27.54,4.61 24.4,4.8 24.18,5.14 26.73,5.86" fill="#9b9b71"/>
+  <polygon points="64.06,11.09 66.07,8.88 73.58,20.49 72.75,24.52" fill="#c6c69b"/>
+  <polygon points="66.07,8.88 68.38,6.83 74.71,16.62 73.58,20.49" fill="#c6c69b"/>
+  <polygon points="68.38,6.83 70.97,5.1 76.12,13.06 74.71,16.62" fill="#c6c69b"/>
+  <polygon points="70.97,5.1 73.84,3.84 77.82,9.98 76.12,13.06" fill="#c6c69b"/>
+  <polygon points="73.84,3.84 77,3.2 79.8,7.53 77.82,9.98" fill="#c6c69b"/>
+  <polygon points="77,3.2 80.45,3.36 82.07,5.86 79.8,7.53" fill="#c6c69b"/>
+  <polygon points="80.45,3.36 84.18,4.46 84.62,5.14 82.07,5.86" fill="#c6c69b"/>
+  <polygon points="68.4,17.8 69.83,14.68 73.58,20.49 72.75,24.52" fill="#9b9b71"/>
+  <polygon points="69.83,14.68 71.54,11.72 74.71,16.62 73.58,20.49" fill="#9b9b71"/>
+  <polygon points="71.54,11.72 73.54,9.08 76.12,13.06 74.71,16.62" fill="#9b9b71"/>
+  <polygon points="73.54,9.08 75.83,6.91 77.82,9.98 76.12,13.06" fill="#9b9b71"/>
+  <polygon points="75.83,6.91 78.4,5.37 79.8,7.53 77.82,9.98" fill="#9b9b71"/>
+  <polygon points="78.4,5.37 81.26,4.61 82.07,5.86 79.8,7.53" fill="#9b9b71"/>
+  <polygon points="81.26,4.61 84.4,4.8 84.62,5.14 82.07,5.86" fill="#9b9b71"/>
+  <polygon points="69,22 78,15 78,85 69,92" fill="#2a2a2a"/>
+  <polygon points="27,22 36,15 78,15 69,22" fill="#9b4747"/>
+  <polygon points="27,22 69,22 69,92 27,92" fill="#633838"/>
+  <polygon points="28.5,23.5 46.5,23.5 43.9,26.1 31.1,26.1" fill="#9b4747"/>
+  <polygon points="28.5,23.5 31.1,26.1 31.1,34.9 28.5,37.5" fill="#9b4747"/>
+  <polygon points="46.5,23.5 46.5,37.5 43.9,34.9 43.9,26.1" fill="#2a2a2a"/>
+  <polygon points="28.5,37.5 31.1,34.9 43.9,34.9 46.5,37.5" fill="#2a2a2a"/>
+  <polygon points="31.1,26.1 43.9,26.1 43.9,34.9 31.1,34.9" fill="#633838"/>
+  <polygon points="49.5,23.5 67.5,23.5 64.9,26.1 52.1,26.1" fill="#9b4747"/>
+  <polygon points="49.5,23.5 52.1,26.1 52.1,34.9 49.5,37.5" fill="#9b4747"/>
+  <polygon points="67.5,23.5 67.5,37.5 64.9,34.9 64.9,26.1" fill="#2a2a2a"/>
+  <polygon points="49.5,37.5 52.1,34.9 64.9,34.9 67.5,37.5" fill="#2a2a2a"/>
+  <polygon points="52.1,26.1 64.9,26.1 64.9,34.9 52.1,34.9" fill="#633838"/>
+  <polygon points="28.5,40.5 46.5,40.5 43.9,43.1 31.1,43.1" fill="#9b4747"/>
+  <polygon points="28.5,40.5 31.1,43.1 31.1,51.9 28.5,54.5" fill="#9b4747"/>
+  <polygon points="46.5,40.5 46.5,54.5 43.9,51.9 43.9,43.1" fill="#2a2a2a"/>
+  <polygon points="28.5,54.5 31.1,51.9 43.9,51.9 46.5,54.5" fill="#2a2a2a"/>
+  <polygon points="31.1,43.1 43.9,43.1 43.9,51.9 31.1,51.9" fill="#633838"/>
+  <polygon points="49.5,40.5 67.5,40.5 64.9,43.1 52.1,43.1" fill="#9b4747"/>
+  <polygon points="49.5,40.5 52.1,43.1 52.1,51.9 49.5,54.5" fill="#9b4747"/>
+  <polygon points="67.5,40.5 67.5,54.5 64.9,51.9 64.9,43.1" fill="#2a2a2a"/>
+  <polygon points="49.5,54.5 52.1,51.9 64.9,51.9 67.5,54.5" fill="#2a2a2a"/>
+  <polygon points="52.1,43.1 64.9,43.1 64.9,51.9 52.1,51.9" fill="#633838"/>
+  <polygon points="31.5,29 44,32.5 42.5,36 33,34" fill="#7f0000"/>
+  <polygon points="64.5,29 52,32.5 53.5,36 63,34" fill="#7f0000"/>
+  <polygon points="33.5,30.6 42.5,33.2 41.5,34.8 34.5,33" fill="#ff0000"/>
+  <polygon points="62.5,30.6 53.5,33.2 54.5,34.8 61.5,33" fill="#ff0000"/>
+  <polygon points="36,31.5 39,32.4 38.5,33.5 36.3,32.9" fill="#ffff7f"/>
+  <polygon points="60,31.5 57,32.4 57.5,33.5 59.7,32.9" fill="#ffff7f"/>
+  <polygon points="32,45 64,45 60,52 36,52" fill="#2a2a2a"/>
+  <polygon points="35,45 39,45 37,49.5" fill="#c6c69b"/>
+  <polygon points="41.5,45 45.5,45 43.5,48" fill="#c6c69b"/>
+  <polygon points="48,45 52,45 50,49.5" fill="#c6c69b"/>
+  <polygon points="54.5,45 58.5,45 56.5,48" fill="#c6c69b"/>
+  <polygon points="61,45 65,45 63,49.5" fill="#c6c69b"/>
+  <polygon points="40,52 42,48.5 44,52" fill="#c6c69b"/>
+  <polygon points="52,52 54,48.5 56,52" fill="#c6c69b"/>
+  <polygon points="27,62 69,62 73.5,58.5 78,55 78,59 69,66 27,66" fill="#d4d4d4"/>
+  <polygon points="27,62.2 30,58.5 33,62.2" fill="#d4d4d4"/>
+  <polygon points="33,62.2 36,58.5 39,62.2" fill="#d4d4d4"/>
+  <polygon points="39,62.2 42,58.5 45,62.2" fill="#d4d4d4"/>
+  <polygon points="45,62.2 48,58.5 51,62.2" fill="#d4d4d4"/>
+  <polygon points="51,62.2 54,58.5 57,62.2" fill="#d4d4d4"/>
+  <polygon points="57,62.2 60,58.5 63,62.2" fill="#d4d4d4"/>
+  <polygon points="63,62.2 66,58.5 69,62.2" fill="#d4d4d4"/>
+  <polygon points="69,62 78,55 78,59 69,66" fill="#aaaaaa"/>
+  <polygon points="70,65 79,58 79,86 70,93" fill="#7f0000"/>
+  <polygon points="26,65 35,58 79,58 70,65" fill="#ff0000"/>
+  <polygon points="26,65 70,65 70,93 26,93" fill="#aa2a2a"/>
+  <polygon points="26,75 70,75 70,84 26,84" fill="#e2b838"/>
+  <polygon points="70,75 79,68 79,77 70,84" fill="#ff7f00"/>
+  <polygon points="31,77.5 36,77.5 36,81.5 31,81.5" fill="#7f0000"/>
+  <polygon points="38.5,77.5 43.5,77.5 43.5,81.5 38.5,81.5" fill="#7f0000"/>
+  <polygon points="46,77.5 51,77.5 51,81.5 46,81.5" fill="#7f0000"/>
+  <polygon points="53.5,77.5 58.5,77.5 58.5,81.5 53.5,81.5" fill="#7f0000"/>
+  <polygon points="61,77.5 66,77.5 66,81.5 61,81.5" fill="#7f0000"/>
+  <polygon points="29,67 33,67 30,74 28,74" fill="#ff7f7f"/>
+</svg>
