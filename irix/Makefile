@@ -14,7 +14,7 @@ DEBUG    = 0
 
 # Global Flags
 # -I.: Include current directory
-CPPFLAGS = -I. -I../src -I../textscreen -I../opl -I../pcsound -I../../SDL/include -I../../SDL_mixer/include
+CPPFLAGS = -I. -I../src -I../textscreen -I../opl -I../pcsound -I../../SDL/include -I../../SDL_mixer/include -I../../SDL_net/include
 
 ABI_FLAGS = -mips3 -n32
 
@@ -27,7 +27,7 @@ OPT_FLAGS = -O2 -DNDEBUG
 CFLAGS   = $(ABI_FLAGS) $(OPT_FLAGS) -c99 -woff 1001
 CXXFLAGS = $(ABI_FLAGS) $(OPT_FLAGS)
 LDFLAGS  = $(ABI_FLAGS)
-LIBS     = ../../SDL/irix/libSDL2.a ../../SDL_mixer/irix/libSDL2_mixer.a -lm -laudio -lpthread
+LIBS     = ../../SDL/irix/libSDL2.a ../../SDL_mixer/irix/libSDL2_mixer.a ../../SDL_net/irix/libSDL2_net.a -lm -laudio -lpthread
 
 # --- User Customization Section ---
 

@@ -2,7 +2,7 @@ product chocolate_doom
     id "Chocolate Doom"
     image sw
         id "Software Renderer"
-        version 301
+        version 303
         subsys base default
             id "Base Software"
             replaces chocolate_doom.sw.base 0 1000000000
@@ -11,7 +11,7 @@ product chocolate_doom
     endimage
     image data
         id "Data Files"
-        version 301
+        version 303
         subsys base default
             id "Base Data"
             replaces chocolate_doom.data.base 0 1000000000
