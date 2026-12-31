@@ -72,6 +72,11 @@
 #else
 #if defined(_MSC_VER)
 #define PACKEDATTR __pragma(pack(pop))
+#elif defined(__sgi)
+// MIPSpro: without this the compiler assumes these structs are naturally
+// aligned and inlines copies from WAD lumps as word loads, which fault on
+// entries at odd halfword offsets (TEXTURE1/2).
+#define PACKEDATTR _Pragma("pack(0)")
 #else
 #define PACKEDATTR
 #endif
@@ -84,6 +89,8 @@
 #define PACKEDPREFIX _Packed
 #elif defined(_MSC_VER)
 #define PACKEDPREFIX __pragma(pack(push,1))
+#elif defined(__sgi) && !defined(__GNUC__)
+#define PACKEDPREFIX _Pragma("pack(1)")
 #else
 #define PACKEDPREFIX
 #endif
