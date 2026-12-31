@@ -793,6 +793,16 @@ static default_t extra_defaults_list[] =
     CONFIG_VARIABLE_INT(force_software_renderer),
 
     //!
+    // Potato mode, for graphics without texture mapping hardware (SGI XL,
+    // XZ, Elan): no renderer; the 8-bit screen is scaled straight into an
+    // 8-bit palettized window, whose palette changes with the game's.
+    // -1 = when the graphics board is one of those (default), 0 = never,
+    // 1 = always.
+    //
+
+    CONFIG_VARIABLE_INT(potato_mode),
+
+    //!
     // Maximum number of pixels to use for intermediate scaling buffer.
     // More pixels mean that the screen can be rendered more precisely,
     // but there are diminishing returns on quality. The default limits to

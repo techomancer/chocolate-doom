@@ -95,6 +95,7 @@ extern int integer_scaling;
 extern int smooth_pixel_scaling;
 extern int vga_porch_flash;
 extern int force_software_renderer;
+extern int potato_mode;
 
 extern int png_screenshots;
 

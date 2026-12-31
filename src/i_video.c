@@ -23,6 +23,10 @@
 #include "SDL.h"
 #include "SDL_opengl.h"
 
+#ifdef __sgi
+#include <invent.h>
+#endif
+
 #ifdef _WIN32
 #ifndef WIN32_LEAN_AND_MEAN
 #define WIN32_LEAN_AND_MEAN
@@ -144,6 +148,19 @@ int vga_porch_flash = false;
 // acceleration
 
 int force_software_renderer = false;
+
+// Potato mode: -1 = on graphics without texture mapping (SGI XL, XZ, Elan),
+// 0 = never, 1 = always. With it there is no renderer: the 8-bit screen
+// buffer is scaled straight into the window surface, which is 8-bit
+// PseudoColor where the X server offers it, so a frame costs one byte per
+// pixel and a palette change costs a colormap store.
+
+int potato_mode = -1;
+static boolean potato = false;
+static SDL_Surface *potato_surface = NULL;  // window surface the geometry is for
+static SDL_Rect potato_rect;                // where the picture goes in it
+static int *potato_xmap = NULL;             // window column -> screen column
+static boolean potato_palette_dirty = true;
 
 // Time to wait for the screen to settle on startup before starting the
 // game (ms)
@@ -698,6 +715,161 @@ static void CreateUpscaledTexture(boolean force)
     }
 }
 
+// Does this machine have graphics without texture mapping hardware, for
+// which potato mode is the fast way to draw?
+
+static boolean PotatoGraphics(void)
+{
+#ifdef __sgi
+    inventory_t *inv;
+    boolean slow = false, fast = false;
+
+    setinvent();
+    while ((inv = getinvent()) != NULL)
+    {
+        if (inv->inv_class != INV_GRAPHICS)
+        {
+            continue;
+        }
+        if (inv->inv_type == INV_NEWPORT || inv->inv_type == INV_GR2
+         || inv->inv_type == INV_LIGHT)
+        {
+            slow = true;
+        }
+        else
+        {
+            fast = true;
+        }
+    }
+    endinvent();
+    return slow && !fast;
+#else
+    return false;
+#endif
+}
+
+// Where the picture goes in a window surface of w x h, honouring
+// aspect_ratio_correct and integer_scaling as the renderer does.
+
+static void PotatoGeometry(int w, int h)
+{
+    int dw = w, dh = h, x;
+
+    if (aspect_ratio_correct || integer_scaling)
+    {
+        if (w * actualheight < h * SCREENWIDTH)
+        {
+            dh = w * actualheight / SCREENWIDTH;
+        }
+        else
+        {
+            dw = h * SCREENWIDTH / actualheight;
+        }
+        if (integer_scaling)
+        {
+            int scale = SDL_min(w / SCREENWIDTH, h / actualheight);
+
+            if (scale >= 1)
+            {
+                dw = scale * SCREENWIDTH;
+                dh = scale * actualheight;
+            }
+        }
+    }
+    dw = SDL_max(dw, 1);
+    dh = SDL_max(dh, 1);
+
+    potato_rect.x = (w - dw) / 2;
+    potato_rect.y = (h - dh) / 2;
+    potato_rect.w = dw;
+    potato_rect.h = dh;
+
+    free(potato_xmap);
+    potato_xmap = malloc(dw * sizeof(*potato_xmap));
+    for (x = 0; x < dw; ++x)
+    {
+        potato_xmap[x] = x * SCREENWIDTH / dw;
+    }
+}
+
+// Scale the 8-bit screen buffer into the window surface and show it.
+
+static void PotatoFinishUpdate(void)
+{
+    SDL_Surface *ws = SDL_GetWindowSurface(screen);
+    boolean whole = false;
+
+    if (ws == NULL)
+    {
+        return;
+    }
+
+    if (ws != potato_surface || potato_xmap == NULL)
+    {
+        // New or resized window: clear the borders as well.
+        PotatoGeometry(ws->w, ws->h);
+        potato_surface = ws;
+        potato_palette_dirty = true;
+        whole = true;
+        SDL_FillRect(ws, NULL, ws->format->palette != NULL ? 0
+                               : SDL_MapRGB(ws->format, 0, 0, 0));
+    }
+
+    if (potato_palette_dirty && ws->format->palette != NULL)
+    {
+        SDL_SetPaletteColors(ws->format->palette, palette, 0, 256);
+    }
+    potato_palette_dirty = false;
+
+    if (ws->format->BytesPerPixel == 1)
+    {
+        const byte *src_base = screenbuffer->pixels;
+        byte *dst = (byte *) ws->pixels + potato_rect.y * ws->pitch
+                  + potato_rect.x;
+        const byte *prev = NULL;
+        int prev_sy = -1;
+        int x, y;
+
+        for (y = 0; y < potato_rect.h; ++y, dst += ws->pitch)
+        {
+            int sy = y * SCREENHEIGHT / potato_rect.h;
+
+            if (sy == prev_sy)
+            {
+                memcpy(dst, prev, potato_rect.w);
+                continue;
+            }
+            {
+                const byte *src = src_base + sy * screenbuffer->pitch;
+
+                for (x = 0; x < potato_rect.w; ++x)
+                {
+                    dst[x] = src[potato_xmap[x]];
+                }
+            }
+            prev = dst;
+            prev_sy = sy;
+        }
+    }
+    else
+    {
+        // Not a palettized window (potato_mode=1 on a TrueColor server):
+        // let SDL convert through the palette while it scales.
+        SDL_Rect dst = potato_rect;
+
+        SDL_BlitScaled(screenbuffer, NULL, ws, &dst);
+    }
+
+    if (whole)
+    {
+        SDL_UpdateWindowSurface(screen);
+    }
+    else
+    {
+        SDL_UpdateWindowSurfaceRects(screen, &potato_rect, 1);
+    }
+}
+
 //
 // I_FinishUpdate
 //
@@ -730,7 +902,10 @@ void I_FinishUpdate (void)
                 AdjustWindowSize();
                 SDL_SetWindowSize(screen, window_width, window_height);
             }
-            CreateUpscaledTexture(false);
+            if (!potato)
+            {
+                CreateUpscaledTexture(false);
+            }
             need_resize = false;
             palette_to_set = true;
         }
@@ -773,14 +948,22 @@ void I_FinishUpdate (void)
     {
         SDL_SetPaletteColors(screenbuffer->format->palette, palette, 0, 256);
         palette_to_set = false;
+        potato_palette_dirty = true;
 
-        if (vga_porch_flash)
+        if (vga_porch_flash && !potato)
         {
             // "flash" the pillars/letterboxes with palette changes, emulating
             // VGA "porch" behaviour (GitHub issue #832)
             SDL_SetRenderDrawColor(renderer, palette[0].r, palette[0].g,
                 palette[0].b, SDL_ALPHA_OPAQUE);
         }
+    }
+
+    if (potato)
+    {
+        PotatoFinishUpdate();
+        V_RestoreDiskBackground();
+        return;
     }
 
     // Blit from the paletted 8-bit screen buffer to the intermediate
@@ -1199,6 +1382,22 @@ void I_GetWindowPosition(int *x, int *y, int w, int h)
     }
 }
 
+// The 8-bit paletted screen buffer the game draws into.
+
+static void CreateScreenBuffer(void)
+{
+    if (screenbuffer != NULL)
+    {
+        SDL_FreeSurface(screenbuffer);
+        screenbuffer = NULL;
+    }
+
+    screenbuffer = SDL_CreateRGBSurface(0,
+                                        SCREENWIDTH, SCREENHEIGHT, 8,
+                                        0, 0, 0, 0);
+    SDL_FillRect(screenbuffer, NULL, 0);
+}
+
 static void SetVideoMode(void)
 {
     int w, h;
@@ -1264,6 +1463,14 @@ static void SetVideoMode(void)
 
         I_InitWindowTitle();
         I_InitWindowIcon();
+    }
+
+    if (potato)
+    {
+        // No renderer: PotatoFinishUpdate() draws into the window surface.
+        potato_surface = NULL;
+        CreateScreenBuffer();
+        return;
     }
 
     // The SDL_RENDERER_TARGETTEXTURE flag is required to render the
@@ -1345,19 +1552,7 @@ static void SetVideoMode(void)
 
     // Create the 8-bit paletted and the 32-bit RGBA screenbuffer surfaces.
 
-    if (screenbuffer != NULL)
-    {
-        SDL_FreeSurface(screenbuffer);
-        screenbuffer = NULL;
-    }
-
-    if (screenbuffer == NULL)
-    {
-        screenbuffer = SDL_CreateRGBSurface(0,
-                                            SCREENWIDTH, SCREENHEIGHT, 8,
-                                            0, 0, 0, 0);
-        SDL_FillRect(screenbuffer, NULL, 0);
-    }
+    CreateScreenBuffer();
 
     // Format of argbbuffer must match the screen pixel format because we
     // import the surface data into the texture.
@@ -1437,6 +1632,35 @@ void I_InitGraphics(void)
     }
 
     SetSDLVideoDriver();
+
+    //!
+    // @category video
+    //
+    // Potato mode: draw the 8-bit screen straight into an 8-bit
+    // palettized window, without a renderer (see potato_mode).
+    //
+
+    potato = potato_mode > 0 || (potato_mode < 0 && PotatoGraphics());
+    if (M_ParmExists("-potato"))
+    {
+        potato = true;
+    }
+
+    //!
+    // @category video
+    //
+    // Do not use potato mode, whatever potato_mode says.
+    //
+
+    if (M_ParmExists("-nopotato"))
+    {
+        potato = false;
+    }
+    if (potato)
+    {
+        SDL_SetHint("SDL_VIDEO_X11_PALETTED", "1");
+        printf("I_InitGraphics: potato mode (8-bit window, no renderer)\n");
+    }
 
     if (SDL_Init(SDL_INIT_VIDEO) < 0) 
     {
@@ -1526,6 +1750,7 @@ void I_BindVideoVariables(void)
     M_BindIntVariable("fullscreen_width",          &fullscreen_width);
     M_BindIntVariable("fullscreen_height",         &fullscreen_height);
     M_BindIntVariable("force_software_renderer",   &force_software_renderer);
+    M_BindIntVariable("potato_mode",               &potato_mode);
     M_BindIntVariable("max_scaling_buffer_pixels", &max_scaling_buffer_pixels);
     M_BindIntVariable("window_width",              &window_width);
     M_BindIntVariable("window_height",             &window_height);
